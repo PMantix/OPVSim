@@ -89,17 +89,17 @@ impl super::super::Renderer {
             let lithium_count = self
                 .bodies
                 .iter()
-                .filter(|b| b.species == crate::body::Species::LithiumIon)
+                .filter(|b| b.species == crate::body::Species::Electron)
                 .count();
             let anion_count = self
                 .bodies
                 .iter()
-                .filter(|b| b.species == crate::body::Species::ElectrolyteAnion)
+                .filter(|b| b.species == crate::body::Species::Anode)
                 .count();
             let foil_count = self
                 .bodies
                 .iter()
-                .filter(|b| b.species == crate::body::Species::FoilMetal)
+                .filter(|b| b.species == crate::body::Species::Cathode)
                 .count();
 
             ui.label(format!("Li⁺ particles: {}", lithium_count));

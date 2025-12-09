@@ -24,8 +24,8 @@ fn apply_collision_modifiers(
     let body_j = &sim.bodies[body_j_idx];
     
     // Check for metal-electrolyte collision (structural stiffness)
-    let i_is_metal = matches!(body_i.species, Species::LithiumMetal | Species::FoilMetal);
-    let j_is_metal = matches!(body_j.species, Species::LithiumMetal | Species::FoilMetal);
+    let i_is_metal = matches!(body_i.species, Species::Cathode | Species::Cathode);
+    let j_is_metal = matches!(body_j.species, Species::Cathode | Species::Cathode);
     
     if i_is_metal && !j_is_metal {
         // i is metal, j is electrolyte - shift weight toward j
@@ -44,10 +44,10 @@ fn apply_collision_modifiers(
     // No metal involved - check for Li+/anion soft collision
     let allow_li = sim.config.soft_collision_lithium_ion;
     let allow_an = sim.config.soft_collision_anion;
-    let i_is_li = allow_li && matches!(body_i.species, Species::LithiumIon);
-    let j_is_li = allow_li && matches!(body_j.species, Species::LithiumIon);
-    let i_is_an = allow_an && matches!(body_i.species, Species::ElectrolyteAnion);
-    let j_is_an = allow_an && matches!(body_j.species, Species::ElectrolyteAnion);
+    let i_is_li = allow_li && matches!(body_i.species, Species::Electron);
+    let j_is_li = allow_li && matches!(body_j.species, Species::Electron);
+    let i_is_an = allow_an && matches!(body_i.species, Species::Anode);
+    let j_is_an = allow_an && matches!(body_j.species, Species::Anode);
     
     if i_is_li || j_is_li || i_is_an || j_is_an {
         let s = sim.config.li_collision_softness.clamp(0.0, 1.0);

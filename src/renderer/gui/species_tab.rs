@@ -12,33 +12,33 @@ impl super::super::Renderer {
             .show_ui(ui, |ui| {
                 ui.selectable_value(
                     &mut self.selected_lj_species,
-                    Species::LithiumMetal,
+                    Species::Cathode,
                     "Lithium Metal",
                 );
                 ui.selectable_value(
                     &mut self.selected_lj_species,
-                    Species::LithiumIon,
+                    Species::Electron,
                     "Lithium Ion",
                 );
                 ui.selectable_value(
                     &mut self.selected_lj_species,
-                    Species::FoilMetal,
+                    Species::Cathode,
                     "Foil Metal",
                 );
                 ui.selectable_value(
                     &mut self.selected_lj_species,
-                    Species::ElectrolyteAnion,
+                    Species::Anode,
                     "Electrolyte Anion",
                 );
-                ui.selectable_value(&mut self.selected_lj_species, Species::EC, "EC");
-                ui.selectable_value(&mut self.selected_lj_species, Species::DMC, "DMC");
-                ui.selectable_value(&mut self.selected_lj_species, Species::VC, "VC");
-                ui.selectable_value(&mut self.selected_lj_species, Species::FEC, "FEC");
-                ui.selectable_value(&mut self.selected_lj_species, Species::EMC, "EMC");
-                ui.selectable_value(&mut self.selected_lj_species, Species::LLZO, "LLZO");
-                ui.selectable_value(&mut self.selected_lj_species, Species::LLZT, "LLZT");
-                ui.selectable_value(&mut self.selected_lj_species, Species::S40B, "S40B");
-                ui.selectable_value(&mut self.selected_lj_species, Species::SEI, "SEI");
+                ui.selectable_value(&mut self.selected_lj_species, Species::DonorSite, "EC");
+                ui.selectable_value(&mut self.selected_lj_species, Species::AcceptorSite, "DMC");
+                ui.selectable_value(&mut self.selected_lj_species, Species::HTL, "VC");
+                ui.selectable_value(&mut self.selected_lj_species, Species::ETL, "FEC");
+                ui.selectable_value(&mut self.selected_lj_species, Species::Exciton, "EMC");
+                ui.selectable_value(&mut self.selected_lj_species, Species::Cathode, "LLZO");
+                ui.selectable_value(&mut self.selected_lj_species, Species::Anode, "LLZT");
+                ui.selectable_value(&mut self.selected_lj_species, Species::Cathode, "S40B");
+                ui.selectable_value(&mut self.selected_lj_species, Species::Cathode, "SEI");
             });
 
         // Get current properties for selected species

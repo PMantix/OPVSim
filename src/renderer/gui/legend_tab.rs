@@ -49,16 +49,16 @@ impl super::super::Renderer {
             };
 
             // 1. Li ion
-            let props = crate::species::get_species_props(Species::LithiumIon);
-            draw_row(ui, Some(Species::LithiumIon), "Li Ion", "Lithium Ion (Li+)", props.color, props.radius * 5.0, None);
+            let props = crate::species::get_species_props(Species::Electron);
+            draw_row(ui, Some(Species::Electron), "Li Ion", "Lithium Ion (Li+)", props.color, props.radius * 5.0, None);
 
             // 2. Lithium Metal
-            let props = crate::species::get_species_props(Species::LithiumMetal);
-            draw_row(ui, Some(Species::LithiumMetal), "Li Metal", "Lithium Metal (Li)", props.color, props.radius * 4.0, Some("Plated metal"));
+            let props = crate::species::get_species_props(Species::Cathode);
+            draw_row(ui, Some(Species::Cathode), "Li Metal", "Lithium Metal (Li)", props.color, props.radius * 4.0, Some("Plated metal"));
 
             // 3. Electrolyte anion
-            let props = crate::species::get_species_props(Species::ElectrolyteAnion);
-            draw_row(ui, Some(Species::ElectrolyteAnion), "PF6", "Hexafluorophosphate (PF6-)", props.color, props.radius * 3.0, None);
+            let props = crate::species::get_species_props(Species::Anode);
+            draw_row(ui, Some(Species::Anode), "PF6", "Hexafluorophosphate (PF6-)", props.color, props.radius * 3.0, None);
 
             // 3. Electron
             // Individual electron
@@ -101,44 +101,44 @@ impl super::super::Renderer {
             ui.separator();
 
             // 4. EC
-            let props = crate::species::get_species_props(Species::EC);
-            draw_row(ui, Some(Species::EC), "EC", "Ethylene Carbonate", props.color, props.radius * 3.0, None);
+            let props = crate::species::get_species_props(Species::DonorSite);
+            draw_row(ui, Some(Species::DonorSite), "EC", "Ethylene Carbonate", props.color, props.radius * 3.0, None);
 
             // 5. EMC
-            let props = crate::species::get_species_props(Species::EMC);
-            draw_row(ui, Some(Species::EMC), "EMC", "Ethyl Methyl Carbonate", props.color, props.radius * 3.0, None);
+            let props = crate::species::get_species_props(Species::Exciton);
+            draw_row(ui, Some(Species::Exciton), "EMC", "Ethyl Methyl Carbonate", props.color, props.radius * 3.0, None);
 
             // 6. DMC
-            let props = crate::species::get_species_props(Species::DMC);
-            draw_row(ui, Some(Species::DMC), "DMC", "Dimethyl Carbonate", props.color, props.radius * 3.0, None);
+            let props = crate::species::get_species_props(Species::AcceptorSite);
+            draw_row(ui, Some(Species::AcceptorSite), "DMC", "Dimethyl Carbonate", props.color, props.radius * 3.0, None);
 
             // 7. FEC
-            let props = crate::species::get_species_props(Species::FEC);
-            draw_row(ui, Some(Species::FEC), "FEC", "Fluoroethylene Carbonate", props.color, props.radius * 3.0, None);
+            let props = crate::species::get_species_props(Species::ETL);
+            draw_row(ui, Some(Species::ETL), "FEC", "Fluoroethylene Carbonate", props.color, props.radius * 3.0, None);
 
             // 8. VC
-            let props = crate::species::get_species_props(Species::VC);
-            draw_row(ui, Some(Species::VC), "VC", "Vinylene Carbonate", props.color, props.radius * 3.0, None);
+            let props = crate::species::get_species_props(Species::HTL);
+            draw_row(ui, Some(Species::HTL), "VC", "Vinylene Carbonate", props.color, props.radius * 3.0, None);
 
             // 9. LLZO
-            let props = crate::species::get_species_props(Species::LLZO);
-            draw_row(ui, Some(Species::LLZO), "LLZO", "Lithium Lanthanum Zirconium Oxide", props.color, props.radius * 2.0, Some("Solid Electrolyte"));
+            let props = crate::species::get_species_props(Species::Cathode);
+            draw_row(ui, Some(Species::Cathode), "LLZO", "Lithium Lanthanum Zirconium Oxide", props.color, props.radius * 2.0, Some("Solid Electrolyte"));
 
             // 10. LLZT
-            let props = crate::species::get_species_props(Species::LLZT);
-            draw_row(ui, Some(Species::LLZT), "LLZT", "Lithium Lanthanum Zirconium Tantalum Oxide", props.color, props.radius * 2.0, Some("Solid Electrolyte"));
+            let props = crate::species::get_species_props(Species::Anode);
+            draw_row(ui, Some(Species::Anode), "LLZT", "Lithium Lanthanum Zirconium Tantalum Oxide", props.color, props.radius * 2.0, Some("Solid Electrolyte"));
 
             // 11. S40B
-            let props = crate::species::get_species_props(Species::S40B);
-            draw_row(ui, Some(Species::S40B), "S40B", "Sulfide Solid Electrolyte", props.color, props.radius * 2.0, None);
+            let props = crate::species::get_species_props(Species::Cathode);
+            draw_row(ui, Some(Species::Cathode), "S40B", "Sulfide Solid Electrolyte", props.color, props.radius * 2.0, None);
 
             // 12. Abstract foil metal
-            let props = crate::species::get_species_props(Species::FoilMetal);
-            draw_row(ui, Some(Species::FoilMetal), "Foil Metal", "Current Collector / Electrode", props.color, props.radius * 4.0, Some("Stationary metal structure"));
+            let props = crate::species::get_species_props(Species::Cathode);
+            draw_row(ui, Some(Species::Cathode), "Foil Metal", "Current Collector / Electrode", props.color, props.radius * 4.0, Some("Stationary metal structure"));
 
             // 13. SEI
-            let props = crate::species::get_species_props(Species::SEI);
-            draw_row(ui, Some(Species::SEI), "SEI", "Solid Electrolyte Interphase", props.color, props.radius * 3.0, Some("Passivating layer"));
+            let props = crate::species::get_species_props(Species::Cathode);
+            draw_row(ui, Some(Species::Cathode), "SEI", "Solid Electrolyte Interphase", props.color, props.radius * 3.0, Some("Passivating layer"));
         });
 
         // Draw floating tooltip if hovering a species in the simulation view
@@ -164,19 +164,15 @@ impl super::super::Renderer {
                     .show(ui.ctx(), |ui| {
                         egui::Frame::popup(ui.style()).show(ui, |ui| {
                             let name = match species {
-                                Species::LithiumIon => "Li+",
-                                Species::LithiumMetal => "Li Metal",
-                                Species::ElectrolyteAnion => "PF6-",
-                                Species::EC => "EC",
-                                Species::EMC => "EMC",
-                                Species::DMC => "DMC",
-                                Species::FEC => "FEC",
-                                Species::VC => "VC",
-                                Species::LLZO => "LLZO",
-                                Species::LLZT => "LLZT",
-                                Species::S40B => "S40B",
-                                Species::FoilMetal => "Foil Metal",
-                                Species::SEI => "SEI",
+                                Species::Electron => "Electron",
+                                Species::Hole => "Hole",
+                                Species::Exciton => "Exciton",
+                                Species::DonorSite => "Donor",
+                                Species::AcceptorSite => "Acceptor",
+                                Species::Cathode => "Cathode",
+                                Species::Anode => "Anode",
+                                Species::HTL => "HTL",
+                                Species::ETL => "ETL",
                             };
                             ui.label(name);
                         });

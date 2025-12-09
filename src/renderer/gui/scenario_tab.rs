@@ -12,19 +12,19 @@ impl super::super::Renderer {
                 egui::ComboBox::from_id_source("delete_species_combo")
                     .selected_text(match self.selected_delete_option {
                         crate::renderer::DeleteOption::AllSpecies => "All Species",
-                        crate::renderer::DeleteOption::LithiumIon => "Li+ Ions",
-                        crate::renderer::DeleteOption::LithiumMetal => "Li Metal",
-                        crate::renderer::DeleteOption::FoilMetal => "Foil Metal",
-                        crate::renderer::DeleteOption::ElectrolyteAnion => "Anions",
-                        crate::renderer::DeleteOption::EC => "EC",
-                        crate::renderer::DeleteOption::DMC => "DMC",
-                        crate::renderer::DeleteOption::VC => "VC",
-                        crate::renderer::DeleteOption::FEC => "FEC",
-                        crate::renderer::DeleteOption::EMC => "EMC",
-                        crate::renderer::DeleteOption::LLZO => "LLZO",
-                        crate::renderer::DeleteOption::LLZT => "LLZT",
-                        crate::renderer::DeleteOption::S40B => "S40B",
-                        crate::renderer::DeleteOption::SEI => "SEI",
+                        crate::renderer::DeleteOption::Electron => "Li+ Ions",
+                        crate::renderer::DeleteOption::Hole => "Li Metal",
+                        crate::renderer::DeleteOption::Cathode => "Foil Metal",
+                        crate::renderer::DeleteOption::Anode => "Anions",
+                        crate::renderer::DeleteOption::DonorSite => "EC",
+                        crate::renderer::DeleteOption::AcceptorSite => "DMC",
+                        crate::renderer::DeleteOption::HTL => "VC",
+                        crate::renderer::DeleteOption::ETL => "FEC",
+                        crate::renderer::DeleteOption::Exciton => "EMC",
+                        crate::renderer::DeleteOption::AllSpecies => "LLZO",
+                        crate::renderer::DeleteOption::AllSpecies => "LLZT",
+                        crate::renderer::DeleteOption::AllSpecies => "S40B",
+                        crate::renderer::DeleteOption::AllSpecies => "SEI",
                     })
                     .show_ui(ui, |ui| {
                         ui.selectable_value(
@@ -34,67 +34,67 @@ impl super::super::Renderer {
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::LithiumIon,
+                            crate::renderer::DeleteOption::Electron,
                             "Li+ Ions",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::LithiumMetal,
+                            crate::renderer::DeleteOption::Hole,
                             "Li Metal",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::FoilMetal,
+                            crate::renderer::DeleteOption::Cathode,
                             "Foil Metal",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::ElectrolyteAnion,
+                            crate::renderer::DeleteOption::Anode,
                             "Anions",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::EC,
+                            crate::renderer::DeleteOption::DonorSite,
                             "EC",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::DMC,
+                            crate::renderer::DeleteOption::AcceptorSite,
                             "DMC",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::VC,
+                            crate::renderer::DeleteOption::HTL,
                             "VC",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::FEC,
+                            crate::renderer::DeleteOption::ETL,
                             "FEC",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::EMC,
+                            crate::renderer::DeleteOption::Exciton,
                             "EMC",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::LLZO,
+                            crate::renderer::DeleteOption::AllSpecies,
                             "LLZO",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::LLZT,
+                            crate::renderer::DeleteOption::AllSpecies,
                             "LLZT",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::S40B,
+                            crate::renderer::DeleteOption::AllSpecies,
                             "S40B",
                         );
                         ui.selectable_value(
                             &mut self.selected_delete_option,
-                            crate::renderer::DeleteOption::SEI,
+                            crate::renderer::DeleteOption::AllSpecies,
                             "SEI",
                         );
                     });
@@ -110,133 +110,133 @@ impl super::super::Renderer {
                                 .send(SimCommand::DeleteAll)
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::LithiumIon => {
+                        crate::renderer::DeleteOption::Electron => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::LithiumIon,
+                                    species: Species::Electron,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::LithiumMetal => {
+                        crate::renderer::DeleteOption::Hole => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::LithiumMetal,
+                                    species: Species::Cathode,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::FoilMetal => {
+                        crate::renderer::DeleteOption::Cathode => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::FoilMetal,
+                                    species: Species::Cathode,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::ElectrolyteAnion => {
+                        crate::renderer::DeleteOption::Anode => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::ElectrolyteAnion,
+                                    species: Species::Anode,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::EC => {
+                        crate::renderer::DeleteOption::DonorSite => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::EC,
+                                    species: Species::DonorSite,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::DMC => {
+                        crate::renderer::DeleteOption::AcceptorSite => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::DMC,
+                                    species: Species::AcceptorSite,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::VC => {
+                        crate::renderer::DeleteOption::HTL => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::VC,
+                                    species: Species::HTL,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::FEC => {
+                        crate::renderer::DeleteOption::ETL => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::FEC,
+                                    species: Species::ETL,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::EMC => {
+                        crate::renderer::DeleteOption::Exciton => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::EMC,
+                                    species: Species::Exciton,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::LLZO => {
+                        crate::renderer::DeleteOption::AllSpecies => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::LLZO,
+                                    species: Species::Cathode,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::LLZT => {
+                        crate::renderer::DeleteOption::AllSpecies => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::LLZT,
+                                    species: Species::Anode,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::S40B => {
+                        crate::renderer::DeleteOption::AllSpecies => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::S40B,
+                                    species: Species::Cathode,
                                 })
                                 .unwrap();
                         }
-                        crate::renderer::DeleteOption::SEI => {
+                        crate::renderer::DeleteOption::AllSpecies => {
                             SIM_COMMAND_SENDER
                                 .lock()
                                 .as_ref()
                                 .unwrap()
                                 .send(SimCommand::DeleteSpecies {
-                                    species: Species::SEI,
+                                    species: Species::Cathode,
                                 })
                                 .unwrap();
                         }
@@ -313,27 +313,27 @@ impl super::super::Renderer {
                         use crate::renderer::Species;
                         ui.selectable_value(
                             &mut self.scenario_species,
-                            Species::LithiumMetal,
+                            Species::Cathode,
                             "Lithium Metal",
                         );
                         ui.selectable_value(
                             &mut self.scenario_species,
-                            Species::LithiumIon,
+                            Species::Electron,
                             "Lithium Ion",
                         );
                         ui.selectable_value(
                             &mut self.scenario_species,
-                            Species::ElectrolyteAnion,
+                            Species::Anode,
                             "Electrolyte Anion",
                         );
-                        ui.selectable_value(&mut self.scenario_species, Species::EC, "EC");
-                        ui.selectable_value(&mut self.scenario_species, Species::DMC, "DMC");
-                        ui.selectable_value(&mut self.scenario_species, Species::VC, "VC");
-                        ui.selectable_value(&mut self.scenario_species, Species::FEC, "FEC");
-                        ui.selectable_value(&mut self.scenario_species, Species::EMC, "EMC");
-                        ui.selectable_value(&mut self.scenario_species, Species::LLZO, "LLZO");
-                        ui.selectable_value(&mut self.scenario_species, Species::LLZT, "LLZT");
-                        ui.selectable_value(&mut self.scenario_species, Species::S40B, "S40B");
+                        ui.selectable_value(&mut self.scenario_species, Species::DonorSite, "EC");
+                        ui.selectable_value(&mut self.scenario_species, Species::AcceptorSite, "DMC");
+                        ui.selectable_value(&mut self.scenario_species, Species::HTL, "VC");
+                        ui.selectable_value(&mut self.scenario_species, Species::ETL, "FEC");
+                        ui.selectable_value(&mut self.scenario_species, Species::Exciton, "EMC");
+                        ui.selectable_value(&mut self.scenario_species, Species::Cathode, "LLZO");
+                        ui.selectable_value(&mut self.scenario_species, Species::Anode, "LLZT");
+                        ui.selectable_value(&mut self.scenario_species, Species::Cathode, "S40B");
                     });
             });
 
@@ -421,7 +421,7 @@ impl super::super::Renderer {
                             height: self.scenario_height,
                             x: self.scenario_x - self.scenario_width / 2.0,
                             y: self.scenario_y - self.scenario_height / 2.0,
-                            particle_radius: Species::FoilMetal.radius(),
+                            particle_radius: Species::Cathode.radius(),
                             current: 0.0, // Always start with 0 current
                         })
                         .unwrap();
@@ -631,14 +631,14 @@ impl super::super::Renderer {
 }
 
 const ELECTROLYTE_SPECIES: &[Species] = &[
-    Species::EC,
-    Species::DMC,
-    Species::VC,
-    Species::FEC,
-    Species::EMC,
-    Species::LLZO,
-    Species::LLZT,
-    Species::S40B,
+    Species::DonorSite,
+    Species::AcceptorSite,
+    Species::HTL,
+    Species::ETL,
+    Species::Exciton,
+    Species::Cathode,
+    Species::Anode,
+    Species::Cathode,
 ];
 
 struct ComponentPlanEntry {
@@ -687,7 +687,7 @@ fn show_electrolyte_component_table(ui: &mut egui::Ui, renderer: &mut super::sup
                                 .changed()
                                 {
                                     component.lithium_stoichiometry = match species {
-                                        Species::LLZO | Species::LLZT | Species::S40B => 1.0,
+                                        Species::Cathode | Species::Anode | Species::Cathode => 1.0,
                                         _ => 0.0,
                                     };
                                 }
@@ -718,7 +718,7 @@ fn show_electrolyte_component_table(ui: &mut egui::Ui, renderer: &mut super::sup
 
                     if matches!(
                         component.species,
-                        Species::LLZO | Species::LLZT | Species::S40B
+                        Species::Cathode | Species::Anode | Species::Cathode
                     ) {
                         ui.add(
                             egui::DragValue::new(&mut component.lithium_stoichiometry)
@@ -752,7 +752,7 @@ fn show_electrolyte_component_table(ui: &mut egui::Ui, renderer: &mut super::sup
 
 fn default_component_template() -> ElectrolyteComponent {
     ElectrolyteComponent {
-        species: Species::EC,
+        species: Species::DonorSite,
         fraction: 1.0,
         mode: ComponentMode::Part,
         input_value: 1.0,
@@ -834,7 +834,7 @@ fn compute_electrolyte_plan(renderer: &super::super::Renderer) -> ElectrolytePla
     // Add Ions
     if li_count > 0 {
         entries.push(ComponentPlanEntry {
-            species: Species::LithiumIon,
+            species: Species::Electron,
             normalized_weight: 0.0, // Not used for ions in this logic
             count: li_count,
             charge_override: None,
@@ -842,7 +842,7 @@ fn compute_electrolyte_plan(renderer: &super::super::Renderer) -> ElectrolytePla
     }
     if anion_count > 0 {
         entries.push(ComponentPlanEntry {
-            species: Species::ElectrolyteAnion,
+            species: Species::Anode,
             normalized_weight: 0.0,
             count: anion_count,
             charge_override: None,
@@ -865,7 +865,7 @@ fn compute_electrolyte_plan(renderer: &super::super::Renderer) -> ElectrolytePla
         let weighted_expansion: f32 = enabled_solvents
             .iter()
             .map(|c| {
-                let stoich = if matches!(c.species, Species::LLZO | Species::LLZT | Species::S40B) {
+                let stoich = if matches!(c.species, Species::Cathode | Species::Anode | Species::Cathode) {
                     c.lithium_stoichiometry
                 } else {
                     0.0
@@ -909,7 +909,7 @@ fn compute_electrolyte_plan(renderer: &super::super::Renderer) -> ElectrolytePla
                 let weight = comp.fraction / total_fraction;
 
                 let mut charge_override = None;
-                if matches!(species, Species::LLZO | Species::LLZT | Species::S40B) {
+                if matches!(species, Species::Cathode | Species::Anode | Species::Cathode) {
                     let stoich = comp.lithium_stoichiometry;
                     if stoich > 0.0 {
                         let extra = (count as f32 * stoich).round() as usize;
@@ -945,7 +945,7 @@ fn compute_electrolyte_plan(renderer: &super::super::Renderer) -> ElectrolytePla
                 particles_for_parts = particles_for_parts.saturating_sub(count);
 
                 let mut charge_override = None;
-                if matches!(comp.species, Species::LLZO | Species::LLZT | Species::S40B) {
+                if matches!(comp.species, Species::Cathode | Species::Anode | Species::Cathode) {
                     let stoich = comp.lithium_stoichiometry;
                     if stoich > 0.0 {
                         let extra = (count as f32 * stoich).round() as usize;
@@ -981,7 +981,7 @@ fn compute_electrolyte_plan(renderer: &super::super::Renderer) -> ElectrolytePla
                         .unwrap();
 
                     let mut charge_override = None;
-                    if matches!(species, Species::LLZO | Species::LLZT | Species::S40B) {
+                    if matches!(species, Species::Cathode | Species::Anode | Species::Cathode) {
                         let stoich = comp.lithium_stoichiometry;
                         if stoich > 0.0 {
                             let extra = (count as f32 * stoich).round() as usize;
@@ -1004,7 +1004,7 @@ fn compute_electrolyte_plan(renderer: &super::super::Renderer) -> ElectrolytePla
 
         if extra_li_count > 0 {
             entries.push(ComponentPlanEntry {
-                species: Species::LithiumIon,
+                species: Species::Electron,
                 normalized_weight: 0.0,
                 count: extra_li_count,
                 charge_override: None,
@@ -1123,17 +1123,17 @@ fn delete_all_electrolyte() {
     let Some(tx) = sender_opt else { return };
 
     let species_to_delete = [
-        Species::LithiumIon,
-        Species::ElectrolyteAnion,
-        Species::EC,
-        Species::DMC,
-        Species::VC,
-        Species::FEC,
-        Species::EMC,
-        Species::LLZO,
-        Species::LLZT,
-        Species::S40B,
-        Species::SEI,
+        Species::Electron,
+        Species::Anode,
+        Species::DonorSite,
+        Species::AcceptorSite,
+        Species::HTL,
+        Species::ETL,
+        Species::Exciton,
+        Species::Cathode,
+        Species::Anode,
+        Species::Cathode,
+        Species::Cathode,
     ];
 
     for species in species_to_delete {
@@ -1143,83 +1143,37 @@ fn delete_all_electrolyte() {
 
 fn species_display_name(species: Species) -> &'static str {
     match species {
-        Species::LithiumIon => "Li+",
-        Species::LithiumMetal => "Li Metal",
-        Species::FoilMetal => "Foil Metal",
-        Species::ElectrolyteAnion => "PF6-",
-        Species::EC => "EC",
-        Species::DMC => "DMC",
-        Species::VC => "VC",
-        Species::FEC => "FEC",
-        Species::EMC => "EMC",
-        Species::LLZO => "LLZO",
-        Species::LLZT => "LLZT",
-        Species::S40B => "S40B",
-        Species::SEI => "SEI",
+        Species::Electron => "Electron",
+        Species::Hole => "Hole",
+        Species::Exciton => "Exciton",
+        Species::DonorSite => "Donor",
+        Species::AcceptorSite => "Acceptor",
+        Species::Cathode => "Cathode",
+        Species::Anode => "Anode",
+        Species::HTL => "HTL",
+        Species::ETL => "ETL",
     }
 }
 
 pub fn make_body_with_species(pos: Vec2, vel: Vec2, species: Species) -> Body {
-    use crate::config::{FOIL_NEUTRAL_ELECTRONS, LITHIUM_METAL_NEUTRAL_ELECTRONS};
-    // Always use species properties for mass and radius to ensure consistency
-    let mut body = Body::new(pos, vel, species.mass(), species.radius(), 0.0, species);
+    let charge = match species {
+        Species::Electron => -1.0,
+        Species::Hole => 1.0,
+        _ => 0.0,
+    };
+    let mut body = Body::new(pos, vel, species.mass(), species.radius(), charge, species);
     body.electrons.clear();
+    // For OPV, only electrodes have electrons for charge distribution
     match species {
-        Species::LithiumMetal => {
-            for _ in 0..LITHIUM_METAL_NEUTRAL_ELECTRONS {
-                body.electrons.push(Electron {
-                    rel_pos: Vec2::zero(),
-                    vel: Vec2::zero(),
-                });
-            }
-        }
-        Species::FoilMetal => {
-            for _ in 0..FOIL_NEUTRAL_ELECTRONS {
-                body.electrons.push(Electron {
-                    rel_pos: Vec2::zero(),
-                    vel: Vec2::zero(),
-                });
-            }
-        }
-        Species::LithiumIon => {
-            // Ions: one less electron than neutral metal, positive charge
-            if LITHIUM_METAL_NEUTRAL_ELECTRONS > 1 {
-                for _ in 0..(LITHIUM_METAL_NEUTRAL_ELECTRONS - 1) {
-                    body.electrons.push(Electron {
-                        rel_pos: Vec2::zero(),
-                        vel: Vec2::zero(),
-                    });
-                }
-            }
-            // If LITHIUM_METAL_NEUTRAL_ELECTRONS is 1, then Li+ has 0 electrons (which is correct)
-        }
-        Species::ElectrolyteAnion => {
-            // Anions: one more electron than neutral metal, negative charge
-            if LITHIUM_METAL_NEUTRAL_ELECTRONS > 0 {
-                for _ in 0..(LITHIUM_METAL_NEUTRAL_ELECTRONS + 1) {
-                    body.electrons.push(Electron {
-                        rel_pos: Vec2::zero(),
-                        vel: Vec2::zero(),
-                    });
-                }
-            }
-        }
-        Species::EC | Species::DMC | Species::VC | Species::FEC | Species::EMC => {
-            // Neutral solvent molecules with a single drifting electron
-            body.electrons.push(Electron {
+        Species::Cathode | Species::Anode => {
+            body.electrons.push(crate::body::Electron {
                 rel_pos: Vec2::zero(),
                 vel: Vec2::zero(),
             });
         }
-        Species::LLZO | Species::LLZT | Species::S40B => {
-            // Solid electrolytes treated like neutral bodies without drift electrons
-        }
-        Species::SEI => {
-            // SEI is neutral and has no electrons
-        }
+        _ => {}
     }
     body.update_charge_from_electrons();
-    body.update_species();
     body
 }
 
@@ -1229,16 +1183,16 @@ mod tests {
 
     #[test]
     fn make_body_with_species_uses_correct_radius() {
-        let ion = make_body_with_species(Vec2::zero(), Vec2::zero(), Species::LithiumIon);
-        let metal = make_body_with_species(Vec2::zero(), Vec2::zero(), Species::LithiumMetal);
+        let ion = make_body_with_species(Vec2::zero(), Vec2::zero(), Species::Electron);
+        let metal = make_body_with_species(Vec2::zero(), Vec2::zero(), Species::Cathode);
 
-        assert_eq!(ion.radius, Species::LithiumIon.radius());
-        assert_eq!(ion.mass, Species::LithiumIon.mass());
-        assert_eq!(ion.species, Species::LithiumIon);
+        assert_eq!(ion.radius, Species::Electron.radius());
+        assert_eq!(ion.mass, Species::Electron.mass());
+        assert_eq!(ion.species, Species::Electron);
 
-        assert_eq!(metal.radius, Species::LithiumMetal.radius());
-        assert_eq!(metal.mass, Species::LithiumMetal.mass());
-        assert_eq!(metal.species, Species::LithiumMetal);
+        assert_eq!(metal.radius, Species::Cathode.radius());
+        assert_eq!(metal.mass, Species::Cathode.mass());
+        assert_eq!(metal.species, Species::Cathode);
 
         // Should be different radii
         assert_ne!(ion.radius, metal.radius);

@@ -1,8 +1,8 @@
 // test_realistic_thermostat.rs
 // Focused test using actual configuration but scaled down
-use particle_sim::body::{Body, Species};
-use particle_sim::init_config::InitConfig;
-use particle_sim::simulation::Simulation;
+use opv_sim::body::{Body, Species};
+use opv_sim::init_config::InitConfig;
+use opv_sim::simulation::Simulation;
 use rand::Rng;
 use ultraviolet::Vec2;
 
@@ -52,7 +52,7 @@ fn main() {
     let solvent_count = sim
         .bodies
         .iter()
-        .filter(|b| matches!(b.species, Species::EC | Species::DMC))
+        .filter(|b| matches!(b.species, Species::DonorSite | Species::AcceptorSite))
         .count();
     println!("Solvent particles for thermostat: {}", solvent_count);
 
@@ -113,17 +113,17 @@ fn add_representative_particles(sim: &mut Simulation, init_config: &InitConfig) 
                 rng.random::<f32>() * 100.0 - 50.0,
             );
             let vel = thermal_velocity(&mut rng, 1.0, sim.config.temperature);
-            let body = Body::new(pos, vel, 1.0, 1.0, 0.0, Species::LithiumMetal);
+            let body = Body::new(pos, vel, 1.0, 1.0, 0.0, Species::Cathode);
             sim.bodies.push(body);
             total += 1;
         }
-        println!("Added 50 LithiumMetal particles");
+        println!("Added 50 Cathode particles");
     }
 
     // Add solvent particles from random config (these get thermostated)
     for random_config in &init_config.particles.random {
         if let Ok(species) = random_config.to_species() {
-            if matches!(species, Species::EC | Species::DMC) {
+            if matches!(species, Species::DonorSite | Species::AcceptorSite) {
                 let count = (random_config.count / 10).max(20); // Scale down but ensure minimum
 
                 for _ in 0..count {
@@ -144,7 +144,7 @@ fn add_representative_particles(sim: &mut Simulation, init_config: &InitConfig) 
     // Add some ions
     for random_config in &init_config.particles.random {
         if let Ok(species) = random_config.to_species() {
-            if matches!(species, Species::LithiumIon | Species::ElectrolyteAnion) {
+            if matches!(species, Species::Electron | Species::Anode) {
                 let count = (random_config.count / 10).max(10);
 
                 for _ in 0..count {
@@ -154,8 +154,8 @@ fn add_representative_particles(sim: &mut Simulation, init_config: &InitConfig) 
                     );
                     let vel = thermal_velocity(&mut rng, 1.0, sim.config.temperature);
                     let charge = match species {
-                        Species::LithiumIon => 1.0,
-                        Species::ElectrolyteAnion => -1.0,
+                        Species::Electron => 1.0,
+                        Species::Anode => -1.0,
                         _ => 0.0,
                     };
                     let body = Body::new(pos, vel, 1.0, 1.0, charge, species);
@@ -183,7 +183,7 @@ fn calculate_solvent_temperature(bodies: &[Body]) -> f32 {
     let mut count = 0;
 
     for body in bodies {
-        if matches!(body.species, Species::EC | Species::DMC) {
+        if matches!(body.species, Species::DonorSite | Species::AcceptorSite) {
             ke += 0.5 * body.mass * body.vel.mag_sq();
             count += 1;
         }
@@ -201,22 +201,22 @@ fn analyze_state(sim: &Simulation, step: u32) {
     let ec_count = sim
         .bodies
         .iter()
-        .filter(|b| matches!(b.species, Species::EC))
+        .filter(|b| matches!(b.species, Species::DonorSite))
         .count();
     let dmc_count = sim
         .bodies
         .iter()
-        .filter(|b| matches!(b.species, Species::DMC))
+        .filter(|b| matches!(b.species, Species::AcceptorSite))
         .count();
     let li_count = sim
         .bodies
         .iter()
-        .filter(|b| matches!(b.species, Species::LithiumIon))
+        .filter(|b| matches!(b.species, Species::Electron))
         .count();
     let metal_count = sim
         .bodies
         .iter()
-        .filter(|b| matches!(b.species, Species::LithiumMetal))
+        .filter(|b| matches!(b.species, Species::Cathode))
         .count();
 
     println!(

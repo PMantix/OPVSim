@@ -214,10 +214,10 @@ impl super::super::Renderer {
                 let metal_body = crate::body::Body::new(
                     ultraviolet::Vec2::zero(),
                     ultraviolet::Vec2::zero(),
-                    Species::LithiumMetal.mass(),
-                    Species::LithiumMetal.radius(),
+                    Species::Cathode.mass(),
+                    Species::Cathode.radius(),
                     0.0,
-                    Species::LithiumMetal,
+                    Species::Cathode,
                 );
                 
                 let _ = sender.send(SimCommand::AddRectangle {
@@ -236,7 +236,7 @@ impl super::super::Renderer {
                     height: self.electrode_foil_height,
                     x: x_center - self.electrode_foil_width / 2.0,
                     y: y_center - self.electrode_foil_height / 2.0,
-                    particle_radius: Species::FoilMetal.radius(),
+                    particle_radius: Species::Cathode.radius(),
                     current: 0.0,
                 });
             }
@@ -279,17 +279,17 @@ impl super::super::Renderer {
             // Calculate EC and DMC counts based on 1:1 volume ratio
             // This accounts for different densities and molar masses
             let solvent_parts = vec![
-                (Species::EC, 1.0),   // 1 part by volume
-                (Species::DMC, 1.0),  // 1 part by volume
+                (Species::DonorSite, 1.0),   // 1 part by volume
+                (Species::AcceptorSite, 1.0),  // 1 part by volume
             ];
             let solvent_counts = crate::species::calculate_solvent_particle_counts(&solvent_parts, remaining);
             
             let ec_count = solvent_counts.iter()
-                .find(|(s, _)| *s == Species::EC)
+                .find(|(s, _)| *s == Species::DonorSite)
                 .map(|(_, c)| *c)
                 .unwrap_or(0);
             let dmc_count = solvent_counts.iter()
-                .find(|(s, _)| *s == Species::DMC)
+                .find(|(s, _)| *s == Species::AcceptorSite)
                 .map(|(_, c)| *c)
                 .unwrap_or(0);
             
@@ -298,10 +298,10 @@ impl super::super::Renderer {
                 let li_body = crate::body::Body::new(
                     ultraviolet::Vec2::zero(),
                     ultraviolet::Vec2::zero(),
-                    Species::LithiumIon.mass(),
-                    Species::LithiumIon.radius(),
+                    Species::Electron.mass(),
+                    Species::Electron.radius(),
                     1.0,
-                    Species::LithiumIon,
+                    Species::Electron,
                 );
                 let _ = sender.send(SimCommand::AddRandom {
                     body: li_body,
@@ -316,10 +316,10 @@ impl super::super::Renderer {
                 let pf6_body = crate::body::Body::new(
                     ultraviolet::Vec2::zero(),
                     ultraviolet::Vec2::zero(),
-                    Species::ElectrolyteAnion.mass(),
-                    Species::ElectrolyteAnion.radius(),
+                    Species::Anode.mass(),
+                    Species::Anode.radius(),
                     -1.0,
-                    Species::ElectrolyteAnion,
+                    Species::Anode,
                 );
                 let _ = sender.send(SimCommand::AddRandom {
                     body: pf6_body,
@@ -334,10 +334,10 @@ impl super::super::Renderer {
                 let ec_body = crate::body::Body::new(
                     ultraviolet::Vec2::zero(),
                     ultraviolet::Vec2::zero(),
-                    Species::EC.mass(),
-                    Species::EC.radius(),
+                    Species::DonorSite.mass(),
+                    Species::DonorSite.radius(),
                     0.0,
-                    Species::EC,
+                    Species::DonorSite,
                 );
                 let _ = sender.send(SimCommand::AddRandom {
                     body: ec_body,
@@ -352,10 +352,10 @@ impl super::super::Renderer {
                 let dmc_body = crate::body::Body::new(
                     ultraviolet::Vec2::zero(),
                     ultraviolet::Vec2::zero(),
-                    Species::DMC.mass(),
-                    Species::DMC.radius(),
+                    Species::AcceptorSite.mass(),
+                    Species::AcceptorSite.radius(),
                     0.0,
-                    Species::DMC,
+                    Species::AcceptorSite,
                 );
                 let _ = sender.send(SimCommand::AddRandom {
                     body: dmc_body,

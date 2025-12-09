@@ -18,8 +18,8 @@ pub fn handle_change_charge(simulation: &mut Simulation, id: u64, delta: f32) {
         } else if delta < 0.0 {
             // Calculate maximum electrons allowed for this species
             let max_electrons = match body.species {
-                Species::FoilMetal => crate::config::FOIL_MAX_ELECTRONS,
-                Species::LithiumMetal => crate::config::LITHIUM_METAL_MAX_ELECTRONS,
+                Species::Cathode => crate::config::FOIL_MAX_ELECTRONS,
+                Species::Cathode => crate::config::LITHIUM_METAL_MAX_ELECTRONS,
                 _ => usize::MAX, // No limit for other species
             };
 
@@ -54,16 +54,16 @@ pub fn handle_change_charge(simulation: &mut Simulation, id: u64, delta: f32) {
         );
         println!("Particle {} new species: {:?}", id, body.species);
 
-        let was_metal = body.species == Species::LithiumMetal;
-        let was_ion = body.species == Species::LithiumIon;
+        let was_metal = body.species == Species::Cathode;
+        let was_ion = body.species == Species::Electron;
         body.update_species();
 
-        if was_metal && body.species == Species::LithiumIon {
+        if was_metal && body.species == Species::Electron {
             println!();
             println!("Should become ion below...");
             println!("Particle {} new species: {:?}", id, body.species);
         }
-        if was_ion && body.species == Species::LithiumMetal {
+        if was_ion && body.species == Species::Cathode {
             println!();
             println!("Should become metal below...");
             println!("Particle {} new species: {:?}", id, body.species);
@@ -77,7 +77,7 @@ pub fn handle_add_body(simulation: &mut Simulation, body: &mut crate::body::Body
     body.electrons.clear();
     if matches!(
         body.species,
-        Species::LithiumMetal | Species::ElectrolyteAnion | Species::EC | Species::DMC
+        Species::Cathode | Species::Anode | Species::DonorSite | Species::AcceptorSite
     ) {
         body.electrons.push(Electron {
             rel_pos: Vec2::zero(),
@@ -97,12 +97,12 @@ pub fn handle_delete_all(simulation: &mut Simulation) {
 
 pub fn handle_delete_species(simulation: &mut Simulation, species: Species) {
     simulation.bodies.retain(|body| body.species != species);
-    if species == Species::FoilMetal {
+    if species == Species::Cathode {
         use std::collections::HashSet;
         let remaining: HashSet<u64> = simulation
             .bodies
             .iter()
-            .filter(|b| b.species == Species::FoilMetal)
+            .filter(|b| b.species == Species::Cathode)
             .map(|b| b.id)
             .collect();
         simulation
@@ -150,7 +150,7 @@ pub fn handle_add_circle(
             new_body.electrons.clear();
             if matches!(
                 new_body.species,
-                Species::LithiumMetal | Species::ElectrolyteAnion
+                Species::Cathode | Species::Anode
             ) {
                 new_body.electrons.push(Electron {
                     rel_pos: Vec2::zero(),
@@ -188,7 +188,7 @@ pub fn handle_add_ring(
         new_body.electrons.clear();
         if matches!(
             new_body.species,
-            Species::LithiumMetal | Species::ElectrolyteAnion
+            Species::Cathode | Species::Anode
         ) {
             new_body.electrons.push(Electron {
                 rel_pos: Vec2::zero(),
@@ -235,7 +235,7 @@ pub fn handle_add_rectangle(
             new_body.electrons.clear();
             if matches!(
                 new_body.species,
-                Species::LithiumMetal | Species::ElectrolyteAnion
+                Species::Cathode | Species::Anode
             ) {
                 new_body.electrons.push(Electron {
                     rel_pos: Vec2::zero(),
@@ -275,7 +275,7 @@ pub fn handle_add_random(
                 new_body.electrons.clear();
                 if matches!(
                     new_body.species,
-                    Species::LithiumMetal | Species::ElectrolyteAnion
+                    Species::Cathode | Species::Anode
                 ) {
                     new_body.electrons.push(Electron {
                         rel_pos: Vec2::zero(),

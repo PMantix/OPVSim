@@ -4,7 +4,7 @@
 /// The measurement visualization is now integrated directly into the main GUI.
 ///
 /// To test DOE measurements visually:
-/// 1. Run the main simulator: `cargo run --release --bin particle_sim`
+/// 1. Run the main simulator: `cargo run --release --bin opv_sim`
 /// 2. Go to the Visualization tab
 /// 3. Click "Load DOE Config" and select "switch_charging_study.toml"
 /// 4. Enable "Show DOE Measurements"
@@ -19,7 +19,7 @@ fn main() {
     println!("This test binary is no longer functional.");
     println!("DOE measurement visualization is now integrated into the main GUI.\n");
     println!("To test DOE measurements:");
-    println!("  1. Run: cargo run --release --bin particle_sim");
+    println!("  1. Run: cargo run --release --bin opv_sim");
     println!("  2. Go to Visualization tab");
     println!("  3. Click 'Load DOE Config'");
     println!("  4. Enable 'Show DOE Measurements'\n");

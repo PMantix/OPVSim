@@ -51,7 +51,7 @@ pub fn apply_polar_forces(sim: &mut Simulation) {
     }
 
     for i in 0..sim.bodies.len() {
-        if !matches!(sim.bodies[i].species, Species::EC | Species::DMC) {
+        if !matches!(sim.bodies[i].species, Species::DonorSite | Species::AcceptorSite) {
             continue;
         }
         if sim.bodies[i].electrons.is_empty() {
@@ -93,7 +93,7 @@ pub fn apply_polar_forces(sim: &mut Simulation) {
             let j_pos = sim.bodies[j].pos;
             let j_rad = sim.bodies[j].radius;
             let j_q = sim.bodies[j].charge;
-            let j_has_dipole = matches!(sim.bodies[j].species, Species::EC | Species::DMC)
+            let j_has_dipole = matches!(sim.bodies[j].species, Species::DonorSite | Species::AcceptorSite)
                 && !sim.bodies[j].electrons.is_empty();
             let j_e_pos = if j_has_dipole {
                 j_pos + sim.bodies[j].electrons[0].rel_pos

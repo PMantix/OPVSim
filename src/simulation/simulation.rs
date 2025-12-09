@@ -1078,7 +1078,7 @@ impl Simulation {
         }
 
         self.perform_electron_hopping_with_exclusions(&foil_current_recipients);
-        self.perform_sei_formation();
+        // SEI formation disabled for OPV
 
         // One-time forced bootstrap (before periodic): if not yet bootstrapped and we have liquid species with near-zero temp
         if !self.thermostat_bootstrapped {
@@ -1088,10 +1088,10 @@ impl Simulation {
                 let has_liquid = self.bodies.iter().any(|b| {
                     matches!(
                         b.species,
-                        crate::body::Species::LithiumIon
-                            | crate::body::Species::ElectrolyteAnion
-                            | crate::body::Species::EC
-                            | crate::body::Species::DMC
+                        crate::body::Species::Electron
+                            | crate::body::Species::Anode
+                            | crate::body::Species::DonorSite
+                            | crate::body::Species::AcceptorSite
                     )
                 });
                 if has_liquid {
@@ -1186,7 +1186,7 @@ impl Simulation {
         #[cfg(test)]
         // After all updates, print debug info for anions
         for (i, body) in self.bodies.iter().enumerate() {
-            if body.species == crate::body::Species::ElectrolyteAnion {
+            if body.species == crate::body::Species::Anode {
                 println!(
                     "[DEBUG] Step {}: Anion {} charge = {}, pos = {:?}, vel = {:?}",
                     self.frame, i, body.charge, body.pos, body.vel
@@ -1430,7 +1430,7 @@ impl Simulation {
             }
             let body = &self.bodies[body_index];
 
-            if matches!(body.species, crate::body::Species::LithiumMetal) {
+            if matches!(body.species, crate::body::Species::Cathode) {
                 li_metal_count += 1;
             }
 
@@ -1449,7 +1449,7 @@ impl Simulation {
                 let other_body = &self.bodies[other_idx];
                 if !matches!(
                     other_body.species,
-                    crate::body::Species::LithiumMetal | crate::body::Species::FoilMetal
+                    crate::body::Species::Cathode | crate::body::Species::Cathode
                 ) {
                     continue;
                 }
@@ -1664,7 +1664,7 @@ impl Simulation {
                 // Only consider metal bodies
                 if !matches!(
                     other_body.species,
-                    crate::body::Species::LithiumMetal | crate::body::Species::FoilMetal
+                    crate::body::Species::Cathode | crate::body::Species::Cathode
                 ) {
                     continue;
                 }
@@ -1717,7 +1717,7 @@ impl Simulation {
         // Collect the data needed for immutable borrow
         let bodies_snapshot: Vec<_> = self.bodies.iter().map(|b| b.clone()).collect();
         for (i, body) in self.bodies.iter_mut().enumerate() {
-            body.maybe_update_surrounded(i, &bodies_snapshot, quadtree, cell_list, use_cell, frame);
+            body.maybe_update_surrounded(&bodies_snapshot, frame);
         }
     }
 
@@ -1963,7 +1963,7 @@ impl Simulation {
         foil.body_ids.iter().any(|&id| {
             self.bodies.iter().any(|b| {
                 b.id == id
-                    && b.species == Species::FoilMetal
+                    && b.species == Species::Cathode
                     && b.electrons.len() < crate::config::FOIL_MAX_ELECTRONS
             })
         })
@@ -1974,7 +1974,7 @@ impl Simulation {
         foil.body_ids.iter().any(|&id| {
             self.bodies
                 .iter()
-                .any(|b| b.id == id && b.species == Species::FoilMetal && !b.electrons.is_empty())
+                .any(|b| b.id == id && b.species == Species::Cathode && !b.electrons.is_empty())
         })
     }
 
@@ -1990,7 +1990,7 @@ impl Simulation {
                 .bodies
                 .iter_mut()
                 .enumerate()
-                .find(|(_, b)| b.id == id && b.species == Species::FoilMetal)
+                .find(|(_, b)| b.id == id && b.species == Species::Cathode)
             {
                 if body.electrons.len() < crate::config::FOIL_MAX_ELECTRONS {
                     body.electrons.push(Electron {
@@ -2019,7 +2019,7 @@ impl Simulation {
                 .bodies
                 .iter_mut()
                 .enumerate()
-                .find(|(_, b)| b.id == id && b.species == Species::FoilMetal)
+                .find(|(_, b)| b.id == id && b.species == Species::Cathode)
             {
                 if !body.electrons.is_empty() {
                     body.electrons.pop();
@@ -2045,7 +2045,7 @@ impl Simulation {
             if let Some(&bi) = id_to_index.get(&id) {
                 if bi < self.bodies.len() {
                     let b = &self.bodies[bi];
-                    if b.species == Species::FoilMetal
+                    if b.species == Species::Cathode
                         && b.electrons.len() < crate::config::FOIL_MAX_ELECTRONS
                     {
                         return true;
@@ -2067,7 +2067,7 @@ impl Simulation {
             if let Some(&bi) = id_to_index.get(&id) {
                 if bi < self.bodies.len() {
                     let b = &self.bodies[bi];
-                    if b.species == Species::FoilMetal && !b.electrons.is_empty() {
+                    if b.species == Species::Cathode && !b.electrons.is_empty() {
                         return true;
                     }
                 }
@@ -2089,7 +2089,7 @@ impl Simulation {
             if let Some(&body_idx) = id_to_index.get(&id) {
                 if body_idx < self.bodies.len() {
                     let body = &mut self.bodies[body_idx];
-                    if body.species == Species::FoilMetal
+                    if body.species == Species::Cathode
                         && body.electrons.len() < crate::config::FOIL_MAX_ELECTRONS
                     {
                         body.electrons.push(Electron {
@@ -2120,7 +2120,7 @@ impl Simulation {
             if let Some(&body_idx) = id_to_index.get(&id) {
                 if body_idx < self.bodies.len() {
                     let body = &mut self.bodies[body_idx];
-                    if body.species == Species::FoilMetal && !body.electrons.is_empty() {
+                    if body.species == Species::Cathode && !body.electrons.is_empty() {
                         body.electrons.pop();
                         recipients[body_idx] = true;
                         // Track signed electron change since last measurement
@@ -2399,7 +2399,7 @@ mod charge_conservation_tests {
             1.0,
             1.0,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
         let foil_body2 = Body::new(
             Vec2::new(10.0, 0.0),
@@ -2407,7 +2407,7 @@ mod charge_conservation_tests {
             1.0,
             1.0,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
 
         sim.bodies.push(foil_body1);
@@ -2437,7 +2437,7 @@ mod charge_conservation_tests {
             1.0,
             1.0,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
         sim.bodies.push(foil_body);
 
@@ -2480,7 +2480,7 @@ mod charge_conservation_tests {
             1.0,
             1.0,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
         foil_body.electrons.push(Electron {
             rel_pos: Vec2::zero(),
@@ -2615,7 +2615,7 @@ mod charge_conservation_tests {
             1.0,
             1.0,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
         let foil_body2 = Body::new(
             Vec2::new(10.0, 0.0),
@@ -2623,7 +2623,7 @@ mod charge_conservation_tests {
             1.0,
             1.1,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
 
         // Fill foil1 to max capacity

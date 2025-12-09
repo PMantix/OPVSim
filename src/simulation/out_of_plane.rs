@@ -94,7 +94,7 @@ pub fn apply_out_of_plane(sim: &mut Simulation) {
     // First pass: apply basic z-forces to all particles
     sim.bodies.par_iter_mut().for_each(|body| {
         // Only non-metal particles can move in z-direction
-        if !matches!(body.species, Species::LithiumMetal | Species::FoilMetal) {
+        if !matches!(body.species, Species::Cathode | Species::Cathode) {
             // Safety check for NaN/infinite values
             if !body.z.is_finite() || !body.vz.is_finite() {
                 body.reset_z(); // Emergency reset
@@ -147,7 +147,7 @@ fn enforce_metal_z_boundaries(sim: &mut Simulation, max_z: f32) {
     let any_metal = sim
         .bodies
         .iter()
-        .any(|b| matches!(b.species, Species::LithiumMetal | Species::FoilMetal));
+        .any(|b| matches!(b.species, Species::Cathode | Species::Cathode));
     if !any_metal {
         return;
     }
@@ -156,9 +156,9 @@ fn enforce_metal_z_boundaries(sim: &mut Simulation, max_z: f32) {
     let use_cell = sim.use_cell_list();
     // Pick a conservative cell size / ensure structures are up to date
     if use_cell {
-        let metal_max_r = Species::LithiumMetal
+        let metal_max_r = Species::Cathode
             .radius()
-            .max(Species::FoilMetal.radius());
+            .max(Species::Cathode.radius());
         sim.cell_list.cell_size = 4.0 * metal_max_r;
         sim.cell_list.rebuild(&sim.bodies);
     } else {
@@ -170,15 +170,15 @@ fn enforce_metal_z_boundaries(sim: &mut Simulation, max_z: f32) {
     for i in 0..sim.bodies.len() {
         if matches!(
             sim.bodies[i].species,
-            Species::LithiumMetal | Species::FoilMetal
+            Species::Cathode | Species::Cathode
         ) {
             continue;
         }
         let body_pos = sim.bodies[i].pos;
         let body_radius = sim.bodies[i].radius;
-        let metal_max_r = Species::LithiumMetal
+        let metal_max_r = Species::Cathode
             .radius()
-            .max(Species::FoilMetal.radius());
+            .max(Species::Cathode.radius());
         let cutoff = 3.0 * body_radius + metal_max_r;
         let neighbors = if use_cell {
             sim.cell_list.find_neighbors_within(&sim.bodies, i, cutoff)
@@ -192,7 +192,7 @@ fn enforce_metal_z_boundaries(sim: &mut Simulation, max_z: f32) {
         for &j in &neighbors {
             if !matches!(
                 sim.bodies[j].species,
-                Species::LithiumMetal | Species::FoilMetal
+                Species::Cathode | Species::Cathode
             ) {
                 continue;
             }
@@ -268,7 +268,7 @@ fn apply_many_body_z_forces(sim: &mut Simulation, _max_z: f32) {
         let body = &sim.bodies[i];
 
         // Skip metal particles
-        if matches!(body.species, Species::LithiumMetal | Species::FoilMetal) {
+        if matches!(body.species, Species::Cathode | Species::Cathode) {
             continue;
         }
 
@@ -316,11 +316,11 @@ fn calculate_solvation_forces_optimized(
         // Double-check distance (spatial structure might have false positives)
         if r_2d < solvation_range {
             // Solvation shell effect: particles prefer certain z-separations
-            let preferred_z_separation = body.species.preferred_z_separation(&other.species);
+            let preferred_z_separation = body.species.preferred_z_separation();
             let z_deviation = dz - preferred_z_separation;
 
             // Soft spring-like force toward preferred separation
-            let shell_strength = body.species.solvation_strength(&other.species);
+            let shell_strength = body.species.solvation_strength();
             let distance_weight = (1.0 - r_2d / solvation_range).max(0.0);
 
             solvation_force += -shell_strength * z_deviation * distance_weight;

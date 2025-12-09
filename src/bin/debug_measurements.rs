@@ -1,11 +1,11 @@
 #[cfg(feature = "doe")]
-use particle_sim::body::Species;
+use opv_sim::body::Species;
 /// Debug tool to verify DOE measurement accuracy
 /// Loads a scenario, performs measurements, and prints detailed results
 #[cfg(feature = "doe")]
-use particle_sim::doe::config::DoeConfig;
+use opv_sim::doe::config::DoeConfig;
 #[cfg(feature = "doe")]
-use particle_sim::simulation::Simulation;
+use opv_sim::simulation::Simulation;
 
 #[cfg(not(feature = "doe"))]
 fn main() {
@@ -44,7 +44,7 @@ fn main() {
     for ext in &extensions {
         let state_path = format!("saved_state/{}.{}", scenario_name, ext);
         if std::path::Path::new(&state_path).exists() {
-            match particle_sim::io::load_state(&state_path) {
+            match opv_sim::io::load_state(&state_path) {
                 Ok(state) => {
                     sim.load_state(state);
                     println!("✓ Loaded scenario from: {}", state_path);
@@ -76,12 +76,12 @@ fn main() {
 
     for body in &sim.bodies {
         match body.species {
-            Species::LithiumMetal => li_metal += 1,
-            Species::LithiumIon => li_ion += 1,
-            Species::FoilMetal => foil_metal += 1,
-            Species::ElectrolyteAnion => anion += 1,
-            Species::EC => ec += 1,
-            Species::DMC => dmc += 1,
+            Species::Cathode => li_metal += 1,
+            Species::Electron => li_ion += 1,
+            Species::Cathode => foil_metal += 1,
+            Species::Anode => anion += 1,
+            Species::DonorSite => ec += 1,
+            Species::AcceptorSite => dmc += 1,
         }
     }
 
@@ -155,10 +155,10 @@ fn main() {
 
             if pos.x >= x_min && pos.x <= x_max && pos.y >= y_min && pos.y <= y_max {
                 match body.species {
-                    Species::LithiumMetal => {
+                    Species::Cathode => {
                         li_metal_particles.push((pos.x, pos.y, body.charge));
                     }
-                    Species::LithiumIon => {
+                    Species::Electron => {
                         li_ion_particles.push((pos.x, pos.y, body.charge));
                     }
                     _ => {}

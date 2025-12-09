@@ -6,8 +6,8 @@ use crate::units::BOLTZMANN_CONSTANT;
 pub fn can_transfer_electron(src: &Body, dst: &Body) -> bool {
     // Check if destination would exceed maximum electron limit
     let dst_max_electrons = match dst.species {
-        Species::FoilMetal => crate::config::FOIL_MAX_ELECTRONS,
-        Species::LithiumMetal => crate::config::LITHIUM_METAL_MAX_ELECTRONS,
+        Species::Cathode => crate::config::FOIL_MAX_ELECTRONS,
+        Species::Cathode => crate::config::LITHIUM_METAL_MAX_ELECTRONS,
         _ => usize::MAX, // No limit for other species
     };
 
@@ -66,7 +66,7 @@ pub fn compute_liquid_temperature(bodies: &[Body]) -> f32 {
     for b in bodies.iter() {
         if matches!(
             b.species,
-            Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC
+            Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite
         ) {
             total_mass += b.mass;
             momentum += b.vel * b.mass;
@@ -85,7 +85,7 @@ pub fn compute_liquid_temperature(bodies: &[Body]) -> f32 {
     for b in bodies.iter() {
         if matches!(
             b.species,
-            Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC
+            Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite
         ) {
             let rel_v = b.vel - com_vel;
             kinetic += 0.5 * b.mass * rel_v.mag_sq();
@@ -106,7 +106,7 @@ pub fn initialize_liquid_velocities_to_temperature(bodies: &mut [Body], target_t
     // In simulation units: (1/2) m (vx^2 + vy^2) = T => each component variance = T / m
     for b in bodies.iter_mut() {
         match b.species {
-            Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC => {
+            Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite => {
                 let sigma = (target_temp / b.mass).sqrt();
                 // Box-Muller
                 let r1: f32 = rng.random::<f32>().max(1e-12);
@@ -137,7 +137,7 @@ mod tests {
             1.0,
             1.0,
             0.0,
-            Species::LithiumMetal,
+            Species::Cathode,
         );
         for _ in 0..crate::config::LITHIUM_METAL_MAX_ELECTRONS {
             lithium_metal.electrons.push(Electron {
@@ -153,7 +153,7 @@ mod tests {
             1.0,
             1.0,
             0.0,
-            Species::LithiumMetal,
+            Species::Cathode,
         );
         // This one has no electrons (deficient)
 
@@ -167,7 +167,7 @@ mod tests {
             1.0,
             1.0,
             0.0,
-            Species::LithiumMetal,
+            Species::Cathode,
         );
         for _ in 0..crate::config::LITHIUM_METAL_MAX_ELECTRONS {
             another_max_lithium.electrons.push(Electron {
@@ -187,7 +187,7 @@ mod tests {
             1.0,
             1.0,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
         let src = Body::new(
             Vec2::zero(),
@@ -195,7 +195,7 @@ mod tests {
             1.0,
             1.0,
             0.0,
-            Species::FoilMetal,
+            Species::Cathode,
         );
 
         // Fill destination to maximum capacity

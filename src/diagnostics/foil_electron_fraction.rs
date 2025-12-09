@@ -57,7 +57,7 @@ impl FoilElectronFractionDiagnostic {
                     }
 
                     let neighbor = &bodies[neighbor_idx];
-                    if !matches!(neighbor.species, Species::LithiumMetal | Species::FoilMetal) {
+                    if !matches!(neighbor.species, Species::Cathode | Species::Cathode) {
                         continue;
                     }
 

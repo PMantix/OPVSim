@@ -45,15 +45,15 @@ pub fn handle_command(cmd: SimCommand, simulation: &mut Simulation) {
                         body.electrons.len()
                     );
                     println!("Particle {} new species: {:?}", id, body.species);
-                    let was_metal = body.species == crate::body::Species::LithiumMetal;
-                    let was_ion = body.species == crate::body::Species::LithiumIon;
+                    let was_metal = body.species == crate::body::Species::Cathode;
+                    let was_ion = body.species == crate::body::Species::Electron;
                     body.update_species();
-                    if was_metal && body.species == crate::body::Species::LithiumIon {
+                    if was_metal && body.species == crate::body::Species::Electron {
                         println!();
                         println!("Should become ion below...");
                         println!("Particle {} new species: {:?}", id, body.species);
                     }
-                    if was_ion && body.species == crate::body::Species::LithiumMetal {
+                    if was_ion && body.species == crate::body::Species::Cathode {
                         println!();
                         println!("Should become metal below...");
                         println!("Particle {} new species: {:?}", id, body.species);
@@ -69,10 +69,10 @@ pub fn handle_command(cmd: SimCommand, simulation: &mut Simulation) {
             body.electrons.clear();
             if matches!(
                 body.species,
-                crate::body::Species::LithiumMetal
-                    | crate::body::Species::ElectrolyteAnion
-                    | crate::body::Species::EC
-                    | crate::body::Species::DMC
+                crate::body::Species::Cathode
+                    | crate::body::Species::Anode
+                    | crate::body::Species::DonorSite
+                    | crate::body::Species::AcceptorSite
             ) {
                 body.electrons.push(crate::body::Electron {
                     rel_pos: ultraviolet::Vec2::zero(),
@@ -102,11 +102,11 @@ pub fn handle_command(cmd: SimCommand, simulation: &mut Simulation) {
         }
         SimCommand::DeleteSpecies { species } => {
             simulation.bodies.retain(|body| body.species != species);
-            if species == crate::body::Species::FoilMetal {
+            if species == crate::body::Species::Cathode {
                 let remaining_foil_body_ids: std::collections::HashSet<u64> = simulation
                     .bodies
                     .iter()
-                    .filter(|body| body.species == crate::body::Species::FoilMetal)
+                    .filter(|body| body.species == crate::body::Species::Cathode)
                     .map(|body| body.id)
                     .collect();
                 simulation.foils.retain(|foil| {

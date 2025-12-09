@@ -268,7 +268,7 @@ impl super::Renderer {
                     self.selected_particle_id = closest;
                     if let Some(id) = closest {
                         if let Some(body) = self.bodies.iter().find(|b| b.id == id) {
-                            if body.species == Species::FoilMetal {
+                            if body.species == Species::Cathode {
                                 if let Some(foil) =
                                     self.foils.iter().find(|f| f.body_ids.contains(&id))
                                 {

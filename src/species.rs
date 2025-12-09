@@ -334,3 +334,63 @@ pub fn max_repulsion_cutoff() -> f32 {
         .map(|p| p.repulsion_cutoff)
         .fold(0.0f32, |a, b| a.max(b))
 }
+
+// Helper functions for compatibility
+
+/// Get species properties (for GUI and other systems)
+pub fn get_species_props(species: Species) -> SpeciesProps {
+    if let Some(props) = SPECIES_OVERRIDES.lock().unwrap().get(&species) {
+        return *props;
+    }
+    SPECIES_PROPERTIES.get(&species).copied().unwrap_or(SpeciesProps {
+        mass: 1.0,
+        radius: 1.0,
+        damping: 1.0,
+        color: [255, 255, 255, 255],
+        lj_enabled: false,
+        lj_epsilon: 0.0,
+        lj_sigma: 1.0,
+        lj_cutoff: 2.0,
+        polar_offset: 0.0,
+        polar_charge: 0.0,
+        enable_repulsion: false,
+        repulsion_strength: 0.0,
+        repulsion_cutoff: 0.0,
+    })
+}
+
+/// Update species properties at runtime
+pub fn update_species_props(species: Species, props: SpeciesProps) {
+    SPECIES_OVERRIDES.lock().unwrap().insert(species, props);
+}
+
+/// Calculate particle counts for active layer (OPV equivalent of solvent)
+/// Returns (donor_count, acceptor_count) for a given domain
+/// Calculate particle counts for material composition
+pub fn calculate_solvent_particle_counts(
+    parts: &[(Species, f32)],
+    total_count: usize,
+) -> Vec<(Species, usize)> {
+    let total_parts: f32 = parts.iter().map(|(_, p)| p).sum();
+    if total_parts <= 0.0 {
+        return Vec::new();
+    }
+
+    let mut result = Vec::new();
+    let mut current_count = 0;
+
+    for (i, (species, part)) in parts.iter().enumerate() {
+        let count = if i == parts.len() - 1 {
+            total_count.saturating_sub(current_count)
+        } else {
+            ((part / total_parts) * total_count as f32).round() as usize
+        };
+
+        if count > 0 {
+            result.push((*species, count));
+        }
+        current_count += count;
+    }
+
+    result
+}

@@ -1,8 +1,8 @@
 // test_thermostat_scaling.rs
 // Test to verify thermostat scaling works by starting with wrong temperature
-use particle_sim::body::{Body, Species};
-use particle_sim::config::SimConfig;
-use particle_sim::simulation::Simulation;
+use opv_sim::body::{Body, Species};
+use opv_sim::config::SimConfig;
+use opv_sim::simulation::Simulation;
 use rand::prelude::*;
 use rand::rng;
 use ultraviolet::Vec2;
@@ -57,7 +57,7 @@ fn create_hot_simulation() -> Simulation {
             1.0, // 1 amu mass
             1.0, // radius
             0.0, // zero charge
-            Species::EC,
+            Species::DonorSite,
         );
         sim.bodies.push(body);
     }
@@ -75,7 +75,7 @@ fn create_hot_simulation() -> Simulation {
             1.0, // 1 amu mass
             1.0, // radius
             0.0, // zero charge
-            Species::DMC,
+            Species::AcceptorSite,
         );
         sim.bodies.push(body);
     }
@@ -83,12 +83,12 @@ fn create_hot_simulation() -> Simulation {
     sim
 }
 
-fn calculate_solvent_temperature(bodies: &[particle_sim::body::Body]) -> f32 {
+fn calculate_solvent_temperature(bodies: &[opv_sim::body::Body]) -> f32 {
     let mut solvent_ke = 0.0;
     let mut solvent_count = 0;
 
     for body in bodies {
-        if body.species == Species::EC || body.species == Species::DMC {
+        if body.species == Species::DonorSite || body.species == Species::AcceptorSite {
             let speed_squared = body.vel.mag_sq();
             let ke = 0.5 * body.mass * speed_squared;
             solvent_ke += ke;

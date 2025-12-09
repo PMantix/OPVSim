@@ -106,11 +106,11 @@ impl AutoMeasurement {
             // Check if body is in measurement region
             if pos.x >= x_min && pos.x <= x_max && pos.y >= y_min && pos.y <= y_max {
                 match body.species {
-                    Species::LithiumMetal => {
+                    Species::Cathode => {
                         lithium_metal_bodies.push(body.clone());
                         total_charge += body.charge as f32;
                     }
-                    Species::LithiumIon => {
+                    Species::Electron => {
                         lithium_ion_count += 1;
                         total_charge += body.charge as f32;
                     }

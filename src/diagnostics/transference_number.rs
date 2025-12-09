@@ -36,7 +36,7 @@ impl TransferenceNumberDiagnostic {
         // Calculate drift direction based on foil clusters
         let foil_positions: Vec<Vec2> = bodies
             .iter()
-            .filter(|b| b.species == Species::FoilMetal)
+            .filter(|b| b.species == Species::Cathode)
             .map(|b| b.pos)
             .collect();
 
@@ -62,8 +62,8 @@ impl TransferenceNumberDiagnostic {
         for body in bodies {
             let projection = body.vel.dot(self.drift_direction);
             match body.species {
-                Species::LithiumIon => lithium_velocities.push(projection),
-                Species::ElectrolyteAnion => anion_velocities.push(projection),
+                Species::Electron => lithium_velocities.push(projection),
+                Species::Anode => anion_velocities.push(projection),
                 _ => {}
             }
         }

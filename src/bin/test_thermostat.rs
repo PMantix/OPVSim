@@ -1,8 +1,8 @@
 // test_thermostat.rs
 // Dedicated test binary to analyze thermostat behavior in isolation
-use particle_sim::body::{Body, Species};
-use particle_sim::config::SimConfig;
-use particle_sim::simulation::Simulation;
+use opv_sim::body::{Body, Species};
+use opv_sim::config::SimConfig;
+use opv_sim::simulation::Simulation;
 use rand::prelude::*;
 use rand::rng;
 use ultraviolet::Vec2;
@@ -28,7 +28,7 @@ fn main() {
         } else {
             // Brief status
             let solvent_temp = calculate_solvent_temperature(&sim.bodies);
-            let gui_temp = particle_sim::simulation::utils::compute_liquid_temperature(&sim.bodies);
+            let gui_temp = opv_sim::simulation::utils::compute_liquid_temperature(&sim.bodies);
             println!(
                 "Step {}: Solvent={:.1}K, GUI={:.1}K, Frame={}",
                 step, solvent_temp, gui_temp, sim.frame
@@ -41,7 +41,7 @@ fn main() {
 
     // Check temperature stability over time
     let final_solvent_temp = calculate_solvent_temperature(&sim.bodies);
-    let final_gui_temp = particle_sim::simulation::utils::compute_liquid_temperature(&sim.bodies);
+    let final_gui_temp = opv_sim::simulation::utils::compute_liquid_temperature(&sim.bodies);
 
     println!("\nThermostat Performance Analysis:");
     println!("Target temperature: 300.0K");
@@ -104,7 +104,7 @@ fn add_test_particles(sim: &mut Simulation) {
             1.0, // 1 amu mass
             1.0, // radius
             0.0, // zero charge
-            Species::EC,
+            Species::DonorSite,
         );
         sim.bodies.push(body);
     }
@@ -122,7 +122,7 @@ fn add_test_particles(sim: &mut Simulation) {
             1.0, // 1 amu mass
             1.0, // radius
             0.0, // zero charge
-            Species::DMC,
+            Species::AcceptorSite,
         );
         sim.bodies.push(body);
     }
@@ -140,7 +140,7 @@ fn add_test_particles(sim: &mut Simulation) {
             1.0, // 1 amu mass
             1.0, // radius
             1.0, // charged
-            Species::LithiumIon,
+            Species::Electron,
         );
         sim.bodies.push(body);
     }
@@ -148,7 +148,7 @@ fn add_test_particles(sim: &mut Simulation) {
     println!("Added {} total particles:", sim.bodies.len());
     println!("  - 50 EC particles");
     println!("  - 50 DMC particles");
-    println!("  - 10 LithiumIon particles");
+    println!("  - 10 Electron particles");
 }
 
 fn analyze_simulation_state(sim: &Simulation) {
@@ -162,9 +162,9 @@ fn analyze_simulation_state(sim: &Simulation) {
 
     for body in &sim.bodies {
         match body.species {
-            Species::EC => ec_count += 1,
-            Species::DMC => dmc_count += 1,
-            Species::LithiumIon => ion_count += 1,
+            Species::DonorSite => ec_count += 1,
+            Species::AcceptorSite => dmc_count += 1,
+            Species::Electron => ion_count += 1,
             _ => other_count += 1,
         }
     }
@@ -185,7 +185,7 @@ fn analyze_simulation_state(sim: &Simulation) {
     println!("  Solvent (EC+DMC) temperature: {:.2}K", solvent_temp);
 
     // Check what the GUI would show
-    let gui_liquid_temp = particle_sim::simulation::utils::compute_liquid_temperature(&sim.bodies);
+    let gui_liquid_temp = opv_sim::simulation::utils::compute_liquid_temperature(&sim.bodies);
     println!("  GUI liquid temp: {:.2}K", gui_liquid_temp);
 
     // Analyze velocities
@@ -208,7 +208,7 @@ fn calculate_liquid_temperature(bodies: &[Body]) -> f32 {
         .filter(|b| {
             matches!(
                 b.species,
-                Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC
+                Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite
             )
         })
         .collect();
@@ -228,7 +228,7 @@ fn calculate_liquid_temperature(bodies: &[Body]) -> f32 {
 fn calculate_solvent_temperature(bodies: &[Body]) -> f32 {
     let solvent_bodies: Vec<&Body> = bodies
         .iter()
-        .filter(|b| matches!(b.species, Species::EC | Species::DMC))
+        .filter(|b| matches!(b.species, Species::DonorSite | Species::AcceptorSite))
         .collect();
 
     if solvent_bodies.is_empty() {

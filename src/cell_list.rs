@@ -87,7 +87,7 @@ impl CellList {
     /// Count nearby metallic neighbors within `cutoff` distance of body `i`.
     ///
     /// This uses the already constructed cell list and avoids any heap
-    /// allocations. Only neighbors whose species is `LithiumMetal` or
+    /// allocations. Only neighbors whose species is `Cathode` or
     /// `FoilMetal` are counted.
     pub fn metal_neighbor_count(&self, bodies: &[Body], i: usize, cutoff: f32) -> usize {
         use crate::body::Species;
@@ -115,7 +115,7 @@ impl CellList {
                     if r2 < cutoff_sq
                         && matches!(
                             bodies[idx].species,
-                            Species::LithiumMetal | Species::FoilMetal
+                            Species::Cathode | Species::Cathode
                         )
                     {
                         count += 1;

@@ -33,11 +33,11 @@ pub fn _uniform_disc(n: usize) -> Vec<Body> {
         let charge = if pos.x < 0.0 { 1.0 } else { -1.0 };
 
         let species = if charge > 0.5 {
-            Species::LithiumIon
+            Species::Electron
         } else if charge <= 0.0 {
-            Species::LithiumMetal
+            Species::Cathode
         } else {
-            Species::LithiumIon
+            Species::Electron
         };
 
         let radius = species.radius();
@@ -97,9 +97,9 @@ pub fn _two_lithium_clumps_with_ions(
     for _ in 0..clump_size {
         let pos = random_in_disc(left_center);
         let vel = Vec2::zero();
-        let mass = Species::LithiumMetal.mass();
-        let radius = Species::LithiumMetal.radius();
-        let mut body = Body::new(pos, vel, mass, radius, 0.0, Species::LithiumMetal);
+        let mass = Species::Cathode.mass();
+        let radius = Species::Cathode.radius();
+        let mut body = Body::new(pos, vel, mass, radius, 0.0, Species::Cathode);
         body.electrons = smallvec![Electron {
             rel_pos: Vec2::zero(),
             vel: Vec2::zero()
@@ -112,9 +112,9 @@ pub fn _two_lithium_clumps_with_ions(
     for _ in 0..clump_size {
         let pos = random_in_disc(right_center);
         let vel = Vec2::zero();
-        let mass = Species::LithiumMetal.mass();
-        let radius = Species::LithiumMetal.radius();
-        let mut body = Body::new(pos, vel, mass, radius, 0.0, Species::LithiumMetal);
+        let mass = Species::Cathode.mass();
+        let radius = Species::Cathode.radius();
+        let mut body = Body::new(pos, vel, mass, radius, 0.0, Species::Cathode);
         body.electrons = smallvec![Electron {
             rel_pos: Vec2::zero(),
             vel: Vec2::zero()
@@ -127,9 +127,9 @@ pub fn _two_lithium_clumps_with_ions(
     for _ in 0..clump_size * 2 {
         let pos = random_in_disc(center);
         let vel = Vec2::zero();
-        let mass = Species::LithiumIon.mass();
-        let radius = Species::LithiumIon.radius();
-        let mut body = Body::new(pos, vel, mass, radius, 1.0, Species::LithiumIon);
+        let mass = Species::Electron.mass();
+        let radius = Species::Electron.radius();
+        let mut body = Body::new(pos, vel, mass, radius, 1.0, Species::Electron);
         body.electrons.clear();
         body.update_charge_from_electrons();
         bodies.push(body);
@@ -145,7 +145,7 @@ pub fn _two_lithium_clumps_with_ions(
         let mass:f32 = 0.5;
         let radius = 1.0 * mass.cbrt();
         let charge = 1.0;
-        bodies.push(Body::new(pos, vel, mass, radius, charge, Species::LithiumIon));
+        bodies.push(Body::new(pos, vel, mass, radius, charge, Species::Electron));
     }*/
 
     bodies
@@ -168,14 +168,14 @@ mod tests {
             );
         }
 
-        // Check that we have both LithiumIon and LithiumMetal particles with different radii
+        // Check that we have both Electron and Cathode particles with different radii
         let ions: Vec<_> = bodies
             .iter()
-            .filter(|b| b.species == Species::LithiumIon)
+            .filter(|b| b.species == Species::Electron)
             .collect();
         let metals: Vec<_> = bodies
             .iter()
-            .filter(|b| b.species == Species::LithiumMetal)
+            .filter(|b| b.species == Species::Cathode)
             .collect();
 
         assert!(!ions.is_empty(), "Should have some ions");
@@ -207,11 +207,11 @@ mod tests {
         // Check that we have both species with different radii
         let ions: Vec<_> = bodies
             .iter()
-            .filter(|b| b.species == Species::LithiumIon)
+            .filter(|b| b.species == Species::Electron)
             .collect();
         let metals: Vec<_> = bodies
             .iter()
-            .filter(|b| b.species == Species::LithiumMetal)
+            .filter(|b| b.species == Species::Cathode)
             .collect();
 
         assert!(!ions.is_empty(), "Should have some ions");

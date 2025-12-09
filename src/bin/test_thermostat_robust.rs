@@ -1,9 +1,9 @@
 // test_thermostat_robust.rs
 // Robust thermostat test using actual default scenario and real-time debug tracking
-use particle_sim::body::{Body, Species};
-use particle_sim::config::SimConfig;
-use particle_sim::init_config::InitConfig;
-use particle_sim::simulation::Simulation;
+use opv_sim::body::{Body, Species};
+use opv_sim::config::SimConfig;
+use opv_sim::init_config::InitConfig;
+use opv_sim::simulation::Simulation;
 use rand::Rng;
 use ultraviolet::Vec2;
 
@@ -165,7 +165,7 @@ fn create_realistic_simulation(init_config: &InitConfig) -> Simulation {
     println!("Realistic thermostat config:");
     println!("  Target temperature: {}K", config.temperature);
     println!("  Thermostat interval: {}fs", config.thermostat_interval_fs);
-    println!("  Timestep: {}fs", particle_sim::config::DEFAULT_DT_FS);
+    println!("  Timestep: {}fs", opv_sim::config::DEFAULT_DT_FS);
 
     let mut sim = Simulation::new();
     sim.config = config;
@@ -298,50 +298,17 @@ fn populate_simulation_from_config(sim: &mut Simulation, init_config: &InitConfi
 
 fn get_body_template_for_species(species: Species) -> Body {
     match species {
-        Species::EC => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::EC),
-        Species::DMC => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::DMC),
-        Species::LithiumIon => Body::new(
-            Vec2::zero(),
-            Vec2::zero(),
-            1.0,
-            1.0,
-            1.0,
-            Species::LithiumIon,
-        ),
-        Species::ElectrolyteAnion => Body::new(
-            Vec2::zero(),
-            Vec2::zero(),
-            1.0,
-            1.0,
-            -1.0,
-            Species::ElectrolyteAnion,
-        ),
-        Species::LithiumMetal => Body::new(
-            Vec2::zero(),
-            Vec2::zero(),
-            1.0,
-            1.0,
-            0.0,
-            Species::LithiumMetal,
-        ),
-        Species::FoilMetal => Body::new(
-            Vec2::zero(),
-            Vec2::zero(),
-            1.0,
-            1.0,
-            0.0,
-            Species::FoilMetal,
-        ),
-        Species::VC => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::VC),
-        Species::FEC => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::FEC),
-        Species::EMC => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::EMC),
-        Species::LLZO => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::LLZO),
-        Species::LLZT => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::LLZT),
-        Species::S40B => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::S40B),
-        Species::SEI => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::SEI),
+        Species::DonorSite => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::DonorSite),
+        Species::AcceptorSite => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::AcceptorSite),
+        Species::Electron => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, -1.0, Species::Electron),
+        Species::Hole => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 1.0, Species::Hole),
+        Species::Exciton => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::Exciton),
+        Species::Cathode => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::Cathode),
+        Species::Anode => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::Anode),
+        Species::HTL => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::HTL),
+        Species::ETL => Body::new(Vec2::zero(), Vec2::zero(), 1.0, 1.0, 0.0, Species::ETL),
     }
 }
-
 fn thermal_velocity(rng: &mut impl Rng, mass: f32, temperature: f32) -> Vec2 {
     // Maxwell-Boltzmann velocity distribution
     // In simulation units where k_B = 1, thermal velocity scale is sqrt(T/m)
@@ -356,7 +323,7 @@ fn thermal_velocity(rng: &mut impl Rng, mass: f32, temperature: f32) -> Vec2 {
 fn count_solvent_particles(bodies: &[Body]) -> usize {
     bodies
         .iter()
-        .filter(|b| matches!(b.species, Species::EC | Species::DMC))
+        .filter(|b| matches!(b.species, Species::DonorSite | Species::AcceptorSite))
         .count()
 }
 
@@ -387,15 +354,15 @@ fn calculate_detailed_temperature(bodies: &[Body]) -> DetailedTemp {
         total_count += 1;
 
         match body.species {
-            Species::EC => {
+            Species::DonorSite => {
                 ec_ke += ke;
                 ec_count += 1;
             }
-            Species::DMC => {
+            Species::AcceptorSite => {
                 dmc_ke += ke;
                 dmc_count += 1;
             }
-            Species::LithiumIon => {
+            Species::Electron => {
                 li_ke += ke;
                 li_count += 1;
             }
@@ -455,15 +422,15 @@ fn capture_velocity_stats(bodies: &[Body]) -> VelocityStats {
     for body in bodies {
         let vel_mag = body.vel.mag();
         match body.species {
-            Species::EC => {
+            Species::DonorSite => {
                 ec_vel_sum += vel_mag;
                 ec_count += 1;
             }
-            Species::DMC => {
+            Species::AcceptorSite => {
                 dmc_vel_sum += vel_mag;
                 dmc_count += 1;
             }
-            Species::LithiumIon => {
+            Species::Electron => {
                 li_vel_sum += vel_mag;
                 li_count += 1;
             }

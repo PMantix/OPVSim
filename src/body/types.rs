@@ -201,3 +201,54 @@ impl Species {
         matches!(self, Species::AcceptorSite | Species::Electron)
     }
 }
+
+impl Body {
+    /// Update species based on charge state (not used much in OPV)
+    pub fn update_species(&mut self) {
+        // In OPV, species don't typically convert based on charge
+        // This is mostly a no-op but kept for compatibility
+    }
+
+    /// Reset z-position and velocity to zero
+    pub fn reset_z(&mut self) {
+        self.z = 0.0;
+        self.vz = 0.0;
+        self.az = 0.0;
+    }
+
+    /// Clamp z-position within bounds
+    pub fn clamp_z(&mut self, max_z: f32) {
+        if self.z > max_z {
+            self.z = max_z;
+            self.vz = 0.0;
+        } else if self.z < -max_z {
+            self.z = -max_z;
+            self.vz = 0.0;
+        }
+    }
+    
+}
+
+impl Species {
+    /// Surface affinity for out-of-plane calculations (stub)
+    pub fn surface_affinity(&self) -> f32 {
+        0.0
+    }
+
+    /// Preferred z separation (stub)
+    pub fn preferred_z_separation(&self) -> f32 {
+        0.0
+    }
+
+    /// Solvation strength (stub - not relevant for OPV)
+    pub fn solvation_strength(&self) -> f32 {
+        0.0
+    }
+}
+
+impl Body {
+    /// Check if body is surrounded by metal - stub
+    pub fn maybe_update_surrounded(&mut self, _bodies: &[Body], _frame: usize) {
+        // Not relevant for OPV
+    }
+}

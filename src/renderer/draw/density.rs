@@ -130,15 +130,15 @@ impl Renderer {
     /// Check if a species is selected for density calculation based on UI checkboxes.
     pub fn is_species_selected_for_density(&self, species: &Species) -> bool {
         match species {
-            Species::LithiumIon => self.density_calc_lithium_ion,
-            Species::LithiumMetal => self.density_calc_lithium_metal,
-            Species::FoilMetal => self.density_calc_foil_metal,
-            Species::ElectrolyteAnion => self.density_calc_electrolyte_anion,
-            Species::EC => self.density_calc_ec,
-            Species::DMC => self.density_calc_dmc,
-            Species::VC | Species::FEC | Species::EMC => self.density_calc_ec,
-            Species::LLZO | Species::LLZT | Species::S40B => self.density_calc_lithium_metal,
-            Species::SEI => self.density_calc_lithium_metal, // Treat SEI like metal for density viz
+            Species::Electron => self.density_calc_lithium_ion,
+            Species::Hole => self.density_calc_lithium_ion,
+            Species::Exciton => self.density_calc_ec,
+            Species::Cathode => self.density_calc_lithium_metal,
+            Species::Anode => self.density_calc_foil_metal,
+            Species::DonorSite => self.density_calc_ec,
+            Species::AcceptorSite => self.density_calc_dmc,
+            Species::HTL => self.density_calc_ec,
+            Species::ETL => self.density_calc_ec,
         }
     }
 

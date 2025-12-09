@@ -539,17 +539,17 @@ impl super::Renderer {
                     // Apply dark mode if enabled
                     if self.species_dark_mode_enabled {
                         match body.species {
-                            Species::LithiumMetal
-                            | Species::ElectrolyteAnion
-                            | Species::EC
-                            | Species::DMC
-                            | Species::VC
-                            | Species::FEC
-                            | Species::EMC
-                            | Species::LLZO
-                            | Species::LLZT
-                            | Species::S40B
-                            | Species::SEI => {
+                            Species::Cathode
+                            | Species::Anode
+                            | Species::DonorSite
+                            | Species::AcceptorSite
+                            | Species::HTL
+                            | Species::ETL
+                            | Species::Exciton
+                            | Species::Cathode
+                            | Species::Anode
+                            | Species::Cathode
+                            | Species::Cathode => {
                                 let darkness_factor = 1.0 - self.species_dark_mode_strength;
                                 color[0] = (color[0] as f32 * darkness_factor) as u8;
                                 color[1] = (color[1] as f32 * darkness_factor) as u8;
@@ -618,7 +618,7 @@ impl super::Renderer {
                         }
                     }
 
-                    if body.species == Species::LithiumIon {
+                    if body.species == Species::Electron {
                         if body.surrounded_by_metal {
                             if self.show_metal_electron_deficiency {
                                 color = [192, 190, 190, 255];
@@ -626,11 +626,11 @@ impl super::Renderer {
                                 color = [192, 192, 192, 255];
                             }
                             // Force surrounded ions to appear with metal radius
-                            draw_radius = Species::LithiumMetal.radius();
+                            draw_radius = Species::Cathode.radius();
                         }
                     }
 
-                    if body.species == Species::FoilMetal {
+                    if body.species == Species::Cathode {
                         if let Some(foil) =
                             self.foils.iter().find(|f| f.body_ids.contains(&body.id))
                         {
@@ -708,7 +708,7 @@ impl super::Renderer {
                     ctx.draw_circle(self.get_display_position(body), draw_radius, color);
 
                     // Visualize electron count for FoilMetal
-                    if self.show_foil_electron_deficiency && body.species == Species::FoilMetal {
+                    if self.show_foil_electron_deficiency && body.species == Species::Cathode {
                         let neutral_electrons = crate::config::FOIL_NEUTRAL_ELECTRONS;
                         let electron_count = body.electrons.len();
                         if electron_count > neutral_electrons {
@@ -727,7 +727,7 @@ impl super::Renderer {
                     }
 
                     // Visualize electron count for LithiumMetal
-                    if self.show_metal_electron_deficiency && body.species == Species::LithiumMetal
+                    if self.show_metal_electron_deficiency && body.species == Species::Cathode
                     {
                         let neutral_electrons = 1;
                         let electron_count = body.electrons.len();
@@ -758,7 +758,7 @@ impl super::Renderer {
             if self.show_dipoles {
                 use crate::body::Species;
                 for body in &self.bodies {
-                    if !(matches!(body.species, Species::EC | Species::DMC)
+                    if !(matches!(body.species, Species::DonorSite | Species::AcceptorSite)
                         && !body.electrons.is_empty())
                     {
                         continue;
@@ -776,8 +776,8 @@ impl super::Renderer {
                     };
 
                     let color = match body.species {
-                        Species::EC => [50, 200, 255, 220],
-                        Species::DMC => [50, 255, 150, 220],
+                        Species::DonorSite => [50, 200, 255, 220],
+                        Species::AcceptorSite => [50, 255, 150, 220],
                         _ => [200, 200, 200, 200],
                     };
                     ctx.draw_line(start, end, color);

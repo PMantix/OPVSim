@@ -167,7 +167,7 @@ mod profiling_impl {
                 let num_ions = sim
                     .bodies
                     .iter()
-                    .filter(|b| matches!(b.species, crate::body::Species::LithiumIon))
+                    .filter(|b| matches!(b.species, crate::body::Species::Electron))
                     .count();
                 let num_metals = sim
                     .bodies
@@ -175,7 +175,7 @@ mod profiling_impl {
                     .filter(|b| {
                         matches!(
                             b.species,
-                            crate::body::Species::LithiumMetal | crate::body::Species::FoilMetal
+                            crate::body::Species::Cathode | crate::body::Species::Cathode
                         )
                     })
                     .count();

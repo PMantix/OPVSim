@@ -1,8 +1,8 @@
 /// CLI tool for running Design of Experiments (DOE) cases
 #[cfg(feature = "doe")]
-use particle_sim::doe::config::DoeConfig;
+use opv_sim::doe::config::DoeConfig;
 #[cfg(feature = "doe")]
-use particle_sim::doe::runner::DoeRunner;
+use opv_sim::doe::runner::DoeRunner;
 use std::env;
 
 #[cfg(not(feature = "doe"))]

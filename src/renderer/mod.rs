@@ -63,19 +63,15 @@ struct SplashParticle {
 #[derive(Clone, Debug, PartialEq)]
 pub enum DeleteOption {
     AllSpecies,
-    LithiumIon,
-    LithiumMetal,
-    FoilMetal,
-    ElectrolyteAnion,
-    EC,
-    DMC,
-    VC,
-    FEC,
-    EMC,
-    LLZO,
-    LLZT,
-    S40B,
-    SEI,
+    Electron,
+    Hole,
+    Cathode,
+    Anode,
+    DonorSite,
+    AcceptorSite,
+    HTL,
+    ETL,
+    Exciton,
 }
 
 #[derive(Clone, Debug)]
@@ -455,7 +451,7 @@ impl quarkstrom::Renderer for Renderer {
             scenario_radius: 1.0,
             scenario_x: 0.0,
             scenario_y: 0.0,
-            scenario_species: Species::LithiumIon,
+            scenario_species: Species::Electron,
             scenario_width: 5.0,
             scenario_height: 5.0,
             scenario_random_count: 1,
@@ -474,7 +470,7 @@ impl quarkstrom::Renderer for Renderer {
             // Plotting UI defaults
             show_plotting_window: false,
             new_plot_type: PlotType::TimeSeries,
-            new_plot_quantity: Quantity::TotalSpeciesCount(Species::LithiumIon),
+            new_plot_quantity: Quantity::TotalSpeciesCount(Species::Electron),
             new_plot_sampling_mode: SamplingMode::Continuous,
             new_plot_title: "New Plot".to_string(),
             new_plot_spatial_bins: 50,
@@ -482,7 +478,7 @@ impl quarkstrom::Renderer for Renderer {
             new_plot_update_frequency: 5.0,
             domain_width: *crate::renderer::state::DOMAIN_WIDTH.lock(), // Initialize from shared state
             domain_height: *crate::renderer::state::DOMAIN_HEIGHT.lock(), // Initialize from shared state
-            selected_lj_species: Species::LithiumMetal, // Default to LithiumMetal for LJ editing
+            selected_lj_species: Species::Cathode, // Default to LithiumMetal for LJ editing
             selected_delete_option: DeleteOption::AllSpecies, // Default to All Species
             current_tab: GuiTab::default(),             // Default to Simulation tab
             charging_ui_mode: init_mode,
@@ -519,14 +515,14 @@ impl quarkstrom::Renderer for Renderer {
             electrolyte_total_particles: 5471, // 5471 particles default
             electrolyte_components: vec![
                 ElectrolyteComponent {
-                    species: Species::EC,
+                    species: Species::DonorSite,
                     fraction: 0.5,
                     mode: ComponentMode::Fraction,
                     input_value: 0.5,
                     lithium_stoichiometry: 0.0,
                 },
                 ElectrolyteComponent {
-                    species: Species::DMC,
+                    species: Species::AcceptorSite,
                     fraction: 0.5,
                     mode: ComponentMode::Fraction,
                     input_value: 0.5,

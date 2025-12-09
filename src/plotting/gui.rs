@@ -32,7 +32,7 @@ pub fn show_plotting_controls(
                 if ui.button("Li+ Population vs Time").clicked() {
                     let config = PlotConfig {
                         plot_type: PlotType::TimeSeries,
-                        quantity: Quantity::TotalSpeciesCount(Species::LithiumIon),
+                        quantity: Quantity::TotalSpeciesCount(Species::Electron),
                         title: "Lithium Ion Population".to_string(),
                         sampling_mode: SamplingMode::Continuous,
                         spatial_bins: 50,
@@ -73,14 +73,14 @@ pub fn show_plotting_controls(
                 if ui.button("All Species vs Time").clicked() {
                     // Create plots for all species
                     for species in [
-                        Species::LithiumIon,
-                        Species::LithiumMetal,
-                        Species::ElectrolyteAnion,
+                        Species::Electron,
+                        Species::Cathode,
+                        Species::Anode,
                     ] {
                         let species_name = match species {
-                            Species::LithiumIon => "Li+ Ions",
-                            Species::LithiumMetal => "Li Metal",
-                            Species::ElectrolyteAnion => "Anions",
+                            Species::Electron => "Li+ Ions",
+                            Species::Cathode => "Li Metal",
+                            Species::Anode => "Anions",
                             _ => "Unknown",
                         };
                         let config = PlotConfig {
@@ -263,7 +263,7 @@ fn show_quantity_selector(ui: &mut egui::Ui, quantity: &mut Quantity, plot_type:
     if !is_quantity_compatible_with_plot_type(quantity, plot_type) {
         // Reset to a safe default
         *quantity = match plot_type {
-            PlotType::TimeSeries => Quantity::TotalSpeciesCount(Species::LithiumIon),
+            PlotType::TimeSeries => Quantity::TotalSpeciesCount(Species::Electron),
             _ => Quantity::Charge,
         };
     }
@@ -279,17 +279,17 @@ fn show_quantity_selector(ui: &mut egui::Ui, quantity: &mut Quantity, plot_type:
             // Species-related quantities
             ui.selectable_value(
                 quantity,
-                Quantity::TotalSpeciesCount(Species::LithiumIon),
+                Quantity::TotalSpeciesCount(Species::Electron),
                 "Li+ Count",
             );
             ui.selectable_value(
                 quantity,
-                Quantity::TotalSpeciesCount(Species::LithiumMetal),
+                Quantity::TotalSpeciesCount(Species::Cathode),
                 "Li Metal Count",
             );
             ui.selectable_value(
                 quantity,
-                Quantity::TotalSpeciesCount(Species::ElectrolyteAnion),
+                Quantity::TotalSpeciesCount(Species::Anode),
                 "Anion Count",
             );
 

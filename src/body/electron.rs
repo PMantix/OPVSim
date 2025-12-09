@@ -44,23 +44,30 @@ impl Body {
             }
         }
     }
+    
+    /// Set electron count - for OPV, only electrode species have multiple electrons
     pub fn _set_electron_count(&mut self) {
-        if self.species == super::types::Species::LithiumMetal {
-            let desired = 1 + (-self.charge).round() as usize;
-            while self.electrons.len() < desired {
-                let angle = fastrand::f32() * std::f32::consts::TAU;
-                let rel_pos =
-                    Vec2::new(angle.cos(), angle.sin()) * self.radius * self.species.polar_offset();
-                self.electrons.push(Electron {
-                    rel_pos,
-                    vel: Vec2::zero(),
-                });
+        use super::types::Species;
+        match self.species {
+            Species::Cathode | Species::Anode => {
+                let desired = 1 + (-self.charge).round() as usize;
+                while self.electrons.len() < desired {
+                    let angle = fastrand::f32() * std::f32::consts::TAU;
+                    let rel_pos = Vec2::new(angle.cos(), angle.sin()) 
+                        * self.radius 
+                        * self.species.polar_offset();
+                    self.electrons.push(Electron {
+                        rel_pos,
+                        vel: Vec2::zero(),
+                    });
+                }
+                while self.electrons.len() > desired {
+                    self.electrons.pop();
+                }
             }
-            while self.electrons.len() > desired {
-                self.electrons.pop();
+            _ => {
+                self.electrons.clear();
             }
-        } else {
-            self.electrons.clear();
         }
     }
 }

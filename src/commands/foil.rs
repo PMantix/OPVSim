@@ -35,10 +35,10 @@ pub fn handle_add_foil(
             let mut new_body = crate::body::Body::new(
                 pos,
                 Vec2::zero(),
-                Species::FoilMetal.mass(),
+                Species::Cathode.mass(),
                 particle_radius,
                 0.0,
-                Species::FoilMetal,
+                Species::Cathode,
             );
             new_body.electrons = smallvec::smallvec![Electron { rel_pos: Vec2::zero(), vel: Vec2::zero() }; crate::config::FOIL_NEUTRAL_ELECTRONS];
             new_body.update_charge_from_electrons();

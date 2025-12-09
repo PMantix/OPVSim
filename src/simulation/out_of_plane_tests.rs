@@ -26,7 +26,7 @@ mod out_of_plane_tests {
             1.0, // mass
             1.0, // radius
             0.0, // charge
-            Species::LithiumIon,
+            Species::Electron,
         );
         body.z = 1.0; // Start at z=1
         body.vz = 0.0;
@@ -103,7 +103,7 @@ mod out_of_plane_tests {
             1.0, // mass
             1.0, // radius
             0.0, // charge
-            Species::LithiumMetal,
+            Species::Cathode,
         );
         metal_body.z = 3.0; // Should be forced to 0
         metal_body.vz = 1.0; // Should be forced to 0
@@ -130,7 +130,7 @@ mod out_of_plane_tests {
             1.0, // mass
             1.0, // radius
             0.0, // charge
-            Species::LithiumIon,
+            Species::Electron,
         );
         invalid_body.z = f32::NAN;
         invalid_body.vz = f32::INFINITY;

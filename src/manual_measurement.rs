@@ -273,7 +273,7 @@ impl ManualMeasurementRecorder {
             let pos = body.pos;
             if pos.x >= x_min && pos.x <= x_max && pos.y >= y_min && pos.y <= y_max {
                 match body.species {
-                    Species::LithiumMetal => {
+                    Species::Cathode => {
                         li_metal_positions.push(pos);
                     }
                     _ => {}
@@ -351,7 +351,7 @@ impl ManualMeasurementRecorder {
             let pos = body.pos;
             if pos.x >= x_min && pos.x <= x_max && pos.y >= y_min && pos.y <= y_max {
                 match body.species {
-                    Species::LithiumMetal => {
+                    Species::Cathode => {
                         // Only include if connected to host foil
                         if connected_set.contains(&idx) {
                             li_metal_positions.push(pos);
@@ -430,8 +430,8 @@ fn bfs_connected_metals_for_foil(
     while let Some(idx) = queue.pop_front() {
         let body = &bodies[idx];
         // Allow a small gap less than one metal diameter to still count as connected.
-        let li_props = get_species_props(Species::LithiumMetal);
-        let foil_props = get_species_props(Species::FoilMetal);
+        let li_props = get_species_props(Species::Cathode);
+        let foil_props = get_species_props(Species::Cathode);
         let metal_diameter = 2.0 * li_props.radius;
 
         // Increase neighbor search radius to accommodate this relaxed threshold
@@ -445,7 +445,7 @@ fn bfs_connected_metals_for_foil(
             let nb = &bodies[n_idx];
             // Only hop through metals; FoilMetal must belong to the host foil
             match nb.species {
-                Species::LithiumMetal => {
+                Species::Cathode => {
                     // Relaxed contact check: allow a gap < one metal diameter
                     let threshold = (body.radius + nb.radius) + metal_diameter;
                     if (body.pos - nb.pos).mag() <= threshold {
@@ -453,7 +453,7 @@ fn bfs_connected_metals_for_foil(
                         queue.push_back(n_idx);
                     }
                 }
-                Species::FoilMetal => {
+                Species::Cathode => {
                     // Only traverse foil nodes that are part of the host foil
                     if !host_foil_indices.contains(&n_idx) {
                         continue;

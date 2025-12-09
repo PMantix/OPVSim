@@ -42,19 +42,19 @@ impl Simulation {
         let mut _anion_count = 0;
         for body in &self.bodies {
             match body.species {
-                Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC => {
+                Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite => {
                     liquid_ke += 0.5 * body.mass * body.vel.mag_sq();
                     liquid_count += 1;
-                    if body.species == Species::EC {
+                    if body.species == Species::DonorSite {
                         _ec_count += 1;
                     }
-                    if body.species == Species::DMC {
+                    if body.species == Species::AcceptorSite {
                         _dmc_count += 1;
                     }
-                    if body.species == Species::LithiumIon {
+                    if body.species == Species::Electron {
                         _li_count += 1;
                     }
-                    if body.species == Species::ElectrolyteAnion {
+                    if body.species == Species::Anode {
                         _anion_count += 1;
                     }
                 }
@@ -87,7 +87,7 @@ impl Simulation {
             for body in &self.bodies {
                 if matches!(
                     body.species,
-                    Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC
+                    Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite
                 ) {
                     if debug_count < 5 {
                         let vel_mag = body.vel.mag();
@@ -148,7 +148,7 @@ impl Simulation {
         // Scale velocities for liquid particles only using the safe scale
         for body in &mut self.bodies {
             match body.species {
-                Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC => {
+                Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite => {
                     body.vel *= safe_scale;
                 }
                 _ => {} // Don't thermostat ions - they're electrostatically constrained
@@ -158,7 +158,7 @@ impl Simulation {
         let mut _new_liquid_ke = 0.0f32; // debug only
         for body in &self.bodies {
             match body.species {
-                Species::LithiumIon | Species::ElectrolyteAnion | Species::EC | Species::DMC => {
+                Species::Electron | Species::Anode | Species::DonorSite | Species::AcceptorSite => {
                     _new_liquid_ke += 0.5 * body.mass * body.vel.mag_sq();
                 }
                 _ => {}

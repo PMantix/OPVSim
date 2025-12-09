@@ -1,10 +1,10 @@
 // test_thermostat_scenario.rs
 // Test thermostat using the actual default scenario configuration
-use particle_sim::body::Species;
-use particle_sim::init_config::InitConfig;
-use particle_sim::scenario; // for scenario loading
-use particle_sim::simulation::utils::{compute_liquid_temperature, compute_temperature};
-use particle_sim::simulation::Simulation;
+use opv_sim::body::Species;
+use opv_sim::init_config::InitConfig;
+use opv_sim::scenario; // for scenario loading
+use opv_sim::simulation::utils::{compute_liquid_temperature, compute_temperature};
+use opv_sim::simulation::Simulation;
 
 fn main() {
     println!("=== Thermostat Test with Default Scenario ===");
@@ -103,7 +103,7 @@ fn analyze_particles(sim: &Simulation) {
     }
 
     let solvent_count =
-        counts.get(&Species::EC).unwrap_or(&0) + counts.get(&Species::DMC).unwrap_or(&0);
+        counts.get(&Species::DonorSite).unwrap_or(&0) + counts.get(&Species::AcceptorSite).unwrap_or(&0);
     println!("  Total solvent particles: {}", solvent_count);
 }
 

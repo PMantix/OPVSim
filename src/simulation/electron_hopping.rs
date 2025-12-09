@@ -33,8 +33,8 @@ impl Simulation {
             let src_body = &self.bodies[src_idx];
             let src_diff =
                 src_body.electrons.len() as i32 - src_body.neutral_electron_count() as i32;
-            if !(src_body.species == Species::LithiumMetal
-                || src_body.species == Species::FoilMetal)
+            if !(src_body.species == Species::Cathode
+                || src_body.species == Species::Cathode)
                 || src_diff < 0
             {
                 continue;
@@ -54,7 +54,7 @@ impl Simulation {
                     // Allow hop if donor is more excess than recipient
                     if src_diff >= dst_diff {
                         match dst_body.species {
-                            Species::LithiumMetal | Species::FoilMetal | Species::LithiumIon => {
+                            Species::Cathode | Species::Cathode | Species::Electron => {
                                 can_transfer_electron(src_body, dst_body)
                             }
                             _ => false,
